@@ -308,7 +308,7 @@ export default function HotelCatalog({ onOpenHotelDetail, activeTab, setActiveTa
           </h2>
           <div className="w-16 h-1 bg-dourado mx-auto rounded-full" />
           <p className="text-gray-650 max-w-lg mx-auto text-sm sm:text-base font-light">
-            Clique em qualquer hotel para explorar a galeria completa de fotos, ficha técnica e dicas secretas exclusivas do Capitão Destino.
+            Clique em qualquer hotel para explorar a galeria completa de fotos, ficha técnica e informações para planejar a sua estadia.
           </p>
         </div>
 
@@ -492,7 +492,7 @@ export default function HotelCatalog({ onOpenHotelDetail, activeTab, setActiveTa
               <span className="text-4xl text-gray-300">🔍</span>
               <h4 className="font-display font-bold text-xl text-azul">Nenhum hotel condiz com os filtros selecionados!</h4>
               <p className="text-gray-550 text-sm max-w-sm">
-                O Capitão Destino sugere redefinir a busca por texto, mudar o destino ou limpar os filtros clicando abaixo.
+                O Guia de Viagens sugere redefinir a busca por texto, mudar o destino ou limpar os filtros clicando abaixo.
               </p>
               <button
                 onClick={handleResetFilters}

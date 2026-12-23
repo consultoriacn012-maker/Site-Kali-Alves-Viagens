@@ -122,7 +122,7 @@ export default function BookingSimulator() {
     const formattedOut = formatDate(checkOut);
     const idadesStr = children > 0 ? childAges.join(', ') : 'Nenhuma';
 
-    const message = `✨ *SOLICITAÇÃO DE ORÇAMENTO - VIVA DESTINOS EXPERIENCE* ✨
+    const message = `✨ *SOLICITAÇÃO DE ORÇAMENTO - KÁLI ALVES VIAGENS* ✨
 -----------------------------------------------
 👤 *Cliente:* ${clientName.trim()}
 📞 *WhatsApp:* ${clientPhone.trim()}
@@ -140,7 +140,7 @@ ${clientEmail.trim() ? `📧 *E-mail:* ${clientEmail.trim()}\n` : ''}🏨 *Hotel
 ✈️ *Estilo Identificado:* ${travelStyle.name}
 ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()}` : ''}
 -----------------------------------------------
-🏝️ _Cliente veio pelo site da Viva Destinos Experience!_`;
+🏝️ _Cliente veio pelo site da Káli Alves Viagens!_`;
 
     const leadPayload: LeadReserva = {
       nome: clientName.trim(),
@@ -157,18 +157,16 @@ ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()
       status: 'novo'
     };
 
-    const whatsappUrl = `https://wa.me/556421310045?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `mailto:contato@kalialvesdestinos.com?subject=Solicita%C3%A7%C3%A3o%20de%20or%C3%A7amento&body=${encodeURIComponent(message)}`;
 
     try {
-      const { error } = await supabase
-        .from('leads_reservas')
-        .insert([leadPayload]);
+      const { error } = supabase ? await supabase.from('leads_reservas').insert([leadPayload]) : { error: null };
 
       if (error) {
         throw error;
       }
 
-      setSuccessMessage('Orçamento registrado com sucesso! Redirecionando para o WhatsApp...');
+      setSuccessMessage('Solicitação preparada! Abrindo seu aplicativo de e-mail para envio.');
       
       // Open WhatsApp
       setTimeout(() => {
@@ -179,7 +177,7 @@ ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()
     } catch (err: any) {
       console.error('Erro ao salvar lead no Supabase:', err);
       // Friendly message on DB failure
-      setErrorMessage('Não conseguimos registrar sua solicitação agora, mas você ainda pode chamar nossa equipe no WhatsApp.');
+      setErrorMessage('Não foi possível registrar sua solicitação. Você pode enviá-la por e-mail.');
       
       // Still open WhatsApp as fallback even if Supabase configuration or saving failed
       setTimeout(() => {
@@ -190,7 +188,7 @@ ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()
   };
 
   return (
-    <section id="orcamento" className="py-24 bg-gradient-to-b from-[#061A35] via-[#0B2F5B] to-azul px-6 md:px-[8%] relative text-white">
+    <section id="orcamento" className="py-24 bg-gradient-to-b from-[#072E42] via-[#0C5261] to-azul px-6 md:px-[8%] relative text-white">
       {/* Decorative vectors */}
       <div className="absolute top-0 left-0 w-72 h-72 bg-dourado/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-azul2/40 rounded-full blur-3xl pointer-events-none" />
@@ -216,7 +214,7 @@ ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()
             Selecione o hotel que você mais gostou no nosso portfólio, informe seus dados e o período desejado da viagem.
           </p>
           <p className="text-sm text-white/80 font-light italic leading-relaxed">
-            O nosso simulador estruturará suas informações no formato ideal e salvará o seu pedido na nossa mesa de atendimento, redirecionando você em seguida para falar diretamente com nosso especialista.
+            O simulador organiza os dados do seu orçamento para envio por e-mail. Revise as informações e envie sua solicitação à nossa equipe.
           </p>
 
           {/* Dynamic travel style recommendation card */}
@@ -520,7 +518,7 @@ ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()
                 ) : (
                   <>
                     <MessageSquare size={20} fill="#FFF" className="text-verde" />
-                    Gerar Orçamento no WhatsApp
+                    Gerar Orçamento por e-mail
                   </>
                 )}
               </button>

@@ -19,7 +19,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
   useEffect(() => {
     if (step === 3) {
       const texts = [
-        'Capitão Destino decolando com o jatinho...',
+        'Analisando suas preferências...',
         'Consultando os ventos das águas termais...',
         'Aferindo a temperatura perfeita das piscinas...',
         'Encontrando as melhores opções para sua família...'
@@ -108,7 +108,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
         }
       }
 
-      const defaultReason = `apresenta ótimos complexos de águas termais e a garantia de qualidade Viva Destinos!`;
+      const defaultReason = `apresenta ótimos complexos de águas termais e a opções para conhecer!`;
       const finalReason = matchingReasons.length > 0 
         ? `Este hotel é ideal porque ${matchingReasons.join(' e ')}.`
         : `Excelente complexo hoteleiro que ${defaultReason}`;
@@ -162,7 +162,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
             Encontre o Seu Resort <span className="text-dourado">Ideal em segundos!</span>
           </h2>
           <p className="text-gray-550 max-w-lg mx-auto text-sm sm:text-base">
-            Responda às perguntas rápidas do <strong className="text-azul font-semibold">Capitão Destino</strong> e receba sugestões perfeitamente adaptadas ao seu gosto e bolso.
+            Responda às perguntas rápidas do <strong className="text-azul font-semibold">Guia de Viagens</strong> e receba sugestões perfeitamente adaptadas ao seu gosto e bolso.
           </p>
         </div>
 
@@ -192,7 +192,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                 <div className="relative">
                   <MascotImage size="md" className="drop-shadow-lg" />
                   <span className="absolute -bottom-2 bg-azul text-dourado font-bold px-4 py-1 rounded-full text-xs shadow-md border border-dourado/20">
-                    Capitão Destino
+                    Guia de Viagens
                   </span>
                 </div>
 
@@ -201,7 +201,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                     "Previsão de diversão e águas termais!"
                   </h3>
                   <p className="text-gray-650 leading-relaxed font-sans font-light">
-                    Olá! Sou o guia da Viva Destinos Experience. Preparei um teste interativo muito legal para descobrir qual hotel de Caldas Novas, Olímpia ou Costa do Sauípe combina melhor com você e sua turma. Vamos voar juntos?
+                    Olá! Vamos descobrir quais hospedagens combinam melhor com seu perfil? Responda algumas perguntas para receber sugestões personalizadas.
                   </p>
                 </div>
 
@@ -274,7 +274,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                     <ArrowLeft size={16} /> Voltar
                   </button>
                   <span className="text-xs text-gray-400">
-                    O Capitão está anotando...
+                    Analisando suas preferências...
                   </span>
                 </div>
               </motion.div>
@@ -328,7 +328,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                       "Excelente escolha de voo!"
                     </h4>
                     <p className="text-gray-650 font-light text-sm">
-                      O Capitão selecionou a dedo as <strong className="text-azul font-semibold">três melhores opções hoteleiras</strong> alinhadas com seu perfil. Dê uma olhada:
+                      Selecionamos as <strong className="text-azul font-semibold">três melhores opções hoteleiras</strong> alinhadas com seu perfil. Dê uma olhada:
                     </p>
                   </div>
                 </div>
@@ -350,7 +350,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                             referrerPolicy="no-referrer"
                           />
                           <span className="absolute -top-2 -left-2 bg-azul text-dourado font-display font-bold text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full border border-dourado/30 shadow flex items-center gap-0.5">
-                            <Star size={10} fill="#D9A441" className="text-dourado" /> {score}% Match
+                            <Star size={10} fill="#E8B775" className="text-dourado" /> {score}% Match
                           </span>
                         </div>
 
@@ -377,7 +377,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                           Detalhes e Fotos
                         </button>
                         <a
-                          href={`https://wa.me/556421310045?text=Ol%C3%A1%21+Realizei+o+Quiz+da+Viva+Destinos+e+o+Capit%C3%A3o+me+indicou+o+${encodeURIComponent(hotel.name)}+como+match+de+${score}%25.+Gostaria+de+um+or%C3%A7amento+especial%21`}
+                          href={`mailto:contato@kalialvesdestinos.com?subject=Or%C3%A7amento%20de%20viagem&body=Ol%C3%A1%21+Realizei+o+Quiz+da+K%C3%A1li+Alves+Viagens+e+o+quiz+me+indicou+o+${encodeURIComponent(hotel.name)}+como+match+de+${score}%25.+Gostaria+de+um+or%C3%A7amento+especial%21`}
                           target="_blank"
                           rel="noreferrer"
                           className="bg-verde hover:bg-green-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all w-1/2 md:w-36 flex items-center justify-center gap-1 text-center"

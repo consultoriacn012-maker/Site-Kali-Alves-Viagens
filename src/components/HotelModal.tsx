@@ -187,8 +187,8 @@ export default function HotelModal({ hotel, onClose }: HotelModalProps) {
 
   // Pre-fill WhatsApp URL link generator
   const getWhatsAppLink = () => {
-    const text = `Olá! Gostaria de planejar minha viagem e fazer uma cotação especial para o hotel *${hotel.name}* (da rede ${hotel.categoryLabel}) com a Viva Destinos Experience. Aguardo contato de um consultor!`;
-    return `https://wa.me/556421310045?text=${encodeURIComponent(text)}`;
+    const text = `Olá! Gostaria de planejar minha viagem e fazer uma cotação especial para o hotel *${hotel.name}* (da rede ${hotel.categoryLabel}) com a Káli Alves Viagens. Aguardo contato de um consultor!`;
+    return `mailto:contato@kalialvesdestinos.com?subject=Or%C3%A7amento%20de%20viagem&body=${encodeURIComponent(text)}`;
   };
 
   return (
@@ -602,10 +602,10 @@ export default function HotelModal({ hotel, onClose }: HotelModalProps) {
                   </div>
                   <div className="space-y-0.5">
                     <h5 className="font-display font-bold text-xs sm:text-sm text-azul uppercase tracking-widest leading-tight">
-                      Resenha do Capitão Destino
+                      Destaques da hospedagem
                     </h5>
                     <div className="flex items-center text-xs text-dourado font-bold">
-                      Super Recomendado! ⭐
+                      Informações para sua viagem
                     </div>
                   </div>
                 </div>
@@ -624,7 +624,7 @@ export default function HotelModal({ hotel, onClose }: HotelModalProps) {
                   className="bg-verde hover:bg-green-600 text-white font-bold text-center hover:shadow-lg w-full py-4 rounded-full flex items-center justify-center gap-2 shadow cursor-pointer text-base sm:text-lg transition-all"
                 >
                   <MessageCircle size={20} fill="#FFF" className="text-verde" />
-                  Falar com Consultor no WhatsApp
+                  Solicitar orçamento por e-mail
                 </a>
               </div>
 

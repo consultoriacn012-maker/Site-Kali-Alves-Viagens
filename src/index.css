@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-azul: #061A35;
-  --color-azul2: #0B2F5B;
-  --color-dourado: #D9A441;
-  --color-claro: #F6F8FB;
+  --color-azul: #072E42;
+  --color-azul2: #0C5261;
+  --color-dourado: #E8B775;
+  --color-claro: #F8F2E8;
+  --color-turquesa: #008D91;
   --color-grafite: #111827;
   --color-verde: #25D366;
   
@@ -20,7 +21,7 @@
   --color-gray-750: #1E293B;
   
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-display: "Playfair Display", sans-serif;
 
   /* Custom animations defined natively in Tailwind v4 */
   --animate-float: float 4s ease-in-out infinite;
@@ -45,7 +46,7 @@
 }
 
 .gold-glow {
-  box-shadow: 0 12px 30px rgba(217, 164, 65, 0.25);
+  box-shadow: 0 12px 30px rgba(232, 183, 117, 0.25);
 }
 
 /* Custom scrollbar */
@@ -53,10 +54,10 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #061A35;
+  background: #072E42;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D9A441;
+  background: #E8B775;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -93,3 +94,5 @@
   scrollbar-color: #cbd5e1 #f1f5f9; /* Firefox */
 }
 
+
+html { scroll-behavior: smooth; }

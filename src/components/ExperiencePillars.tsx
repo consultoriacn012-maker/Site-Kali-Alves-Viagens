@@ -14,28 +14,28 @@ export default function ExperiencePillars() {
       title: 'Planejamento Personalizado',
       description: 'Cada detalhe da sua hospedagem e dos acessos aos parques é moldado sob medida para o tamanho da sua família.',
       icon: Sliders,
-      color: 'from-[#0a2343] to-azul',
+      color: 'from-[#103E50] to-azul',
       accent: 'text-dourado',
     },
     {
       title: 'Segurança em cada etapa',
-      description: 'Garantia de reservas 100% autênticas, check-ins ágeis sem dor de cabeça e suporte rápido para qualquer imprevisto.',
+      description: 'Orientação clara sobre as condições de reserva e atendimento para esclarecer dúvidas durante o planejamento.',
       icon: ShieldCheck,
-      color: 'from-azul to-[#082245]',
+      color: 'from-azul to-[#103E50]',
       accent: 'text-dourado',
     },
     {
       title: 'Experiência do início ao fim',
-      description: 'Do primeiro contato no WhatsApp até o retorno para casa, oferecemos monitoramento e mimos exclusivos.',
+      description: 'Atendimento com atenção às suas necessidades e orientações para uma experiência mais tranquila.',
       icon: HeartHandshake,
-      color: 'from-[#0b2f5b] to-azul',
+      color: 'from-[#0C5261] to-azul',
       accent: 'text-dourado',
     },
     {
       title: 'Os melhores destinos para você',
       description: 'Selecionamos as melhores redes hoteleiras em Caldas Novas, Olímpia, Rio Quente e Costa do Sauípe para garantir alto padrão.',
       icon: Compass,
-      color: 'from-azul to-[#091e38]',
+      color: 'from-azul to-[#072E42]',
       accent: 'text-dourado',
     },
   ];
@@ -50,11 +50,11 @@ export default function ExperiencePillars() {
         {/* Modern section title */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <span className="text-dourado text-sm font-bold tracking-widest uppercase block">
-            Diferencial Viva Destinos
+            O jeito Káli Alves de viajar
           </span>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-azul leading-tight">
             Escolha viver histórias incomparáveis, <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-azul via-[#144885] to-azul animate-pulse">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-azul via-[#008D91] to-azul animate-pulse">
               nós cuidamos do resto!
             </span>
           </h2>
