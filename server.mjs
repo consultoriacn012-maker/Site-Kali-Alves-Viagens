@@ -1,0 +1,14 @@
+import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const app = express();
+const dist = fileURLToPath(new URL('./dist/', import.meta.url));
+const port = Number(process.env.PORT || 10000);
+app.disable('x-powered-by');
+app.get('/healthz', (_req, res) => res.status(200).send('ok'));
+app.use(express.static(dist, { index: 'index.html' }));
+app.get('*', (req, res) => {
+  if (req.accepts('html')) return res.sendFile(path.join(dist, 'index.html'));
+  res.sendStatus(404);
+});
+app.listen(port, '0.0.0.0', () => console.log('Kali Alves website listening on port '+port));
