@@ -25,6 +25,8 @@ export default function App() {
 
   const [destination,setDestination]=useState('todos');
   const [catalogQuery,setCatalogQuery]=useState('');
+  const [quoteHotel,setQuoteHotel]=useState<{id:string,revision:number}|null>(null);
+  const quote=(hotel:Hotel)=>{setQuoteHotel(prev=>({id:hotel.id,revision:(prev?.revision||0)+1}));setSelectedHotel(null);requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('orcamento')?.scrollIntoView({behavior:'smooth'})));};
   const explore=(city:string,query='')=>{
     setDestination(city);setCatalogQuery(query);setActiveTab('todos');
     requestAnimationFrame(()=>document.getElementById('hoteis')?.scrollIntoView({behavior:'smooth'}));
@@ -109,7 +111,7 @@ export default function App() {
 
       <ExperiencePillars />
       <InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />
-      <BookingSimulator />
+      <BookingSimulator preferredHotel={quoteHotel} />
       <MascotSection />
 
 
@@ -123,7 +125,7 @@ export default function App() {
       <WhatsAppWidget />
 
       {/* 10. Immersive hotel profile modal overlays */}
-      <HotelModal hotel={selectedHotel} onClose={handleCloseHotelDetail} />
+      <HotelModal hotel={selectedHotel} onClose={handleCloseHotelDetail} onQuote={quote} onOpenHotel={handleOpenHotelDetail} />
     </div>
   );
 }

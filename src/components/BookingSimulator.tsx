@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Users, Calculator, MessageSquare, Compass, Gift, Ticket, Loader2 } from 'lucide-react';
 import { HOTELS_DATA } from '../data/hotelsData';
 import { supabase } from '../lib/supabaseClient';
 import { LeadReserva } from '../types';
 
-export default function BookingSimulator() {
+export default function BookingSimulator({preferredHotel}:{preferredHotel?:{id:string,revision:number}|null}) {
   const [selectedHotelId, setSelectedHotelId] = useState(HOTELS_DATA[0].id);
+  useEffect(()=>{if(preferredHotel)setSelectedHotelId(preferredHotel.id);},[preferredHotel]);
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [checkIn, setCheckIn] = useState('');
@@ -32,20 +33,20 @@ export default function BookingSimulator() {
       return { 
         name: 'Escapada Romântica', 
         desc: 'Ideal para namorados e casais em busca de aconchego, jantares estrelados e relaxamento terrenal.',
-        bonus: 'Espumante de boas-vindas sob consulta!'
+        bonus: 'Condições especiais e serviços sob consulta.'
       };
     }
     if (children > 0) {
       return { 
         name: 'Aventura em Família', 
         desc: 'A energia está lá no alto! Toboáguas, parques aquáticos dedicados e recreação ativa o dia todinho.',
-        bonus: 'Acesso grátis para crianças menores de 5 anos no parque!'
+        bonus: 'Condições para crianças variam por hospedagem.'
       };
     }
     return { 
       name: 'Férias de Lazer Coletivo', 
       desc: 'Apartamentos amplos, jogos de tabuleiro coletivos, piscinas de borda infinita e muita conexão.',
-      bonus: 'Tarifas agrupadas no melhor custo-benefício!'
+      bonus: 'Consulte opções de hospedagem para grupos.'
     };
   };
 
@@ -220,7 +221,7 @@ ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()
           {/* Dynamic travel style recommendation card */}
           <div className="bg-white/5 border border-white/10 p-5 rounded-2xl relative overflow-hidden backdrop-blur-md">
             <span className="absolute -top-1 right-2 text-dourado/40 font-display font-medium text-xs uppercase tracking-wide">
-              Estilo Estima
+              Seu perfil de viagem
             </span>
             <div className="space-y-2">
               <span className="text-dourado font-display font-bold text-xs flex items-center gap-1.5 uppercase tracking-wider">

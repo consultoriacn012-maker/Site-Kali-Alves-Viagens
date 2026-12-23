@@ -33,7 +33,7 @@ function HotelCard({hotel,onOpen}:{hotel:Hotel;onOpen:(h:Hotel)=>void}){
     <h3 className="font-sans font-extrabold text-[1.35rem] leading-tight text-azul mt-2">{hotel.name}</h3>
     <p className="text-sm text-azul/70 leading-relaxed mt-2 line-clamp-2">{hotel.tagline}</p>
     <div className="flex flex-wrap gap-1.5 mt-3">{hotel.features.slice(0,3).map((f,i)=><span key={i} className="ka-chip">{f}</span>)}</div>
-    <div className="mt-auto pt-5"><button onClick={()=>onOpen(hotel)} className="ka-card-link w-full"><span>Ver hotel e fotos</span><ArrowUpRight size={18}/></button></div>
+    <div className="mt-auto pt-5"><button onClick={()=>onOpen(hotel)} className="ka-card-link w-full"><span>Explorar hotel e fotos</span><ArrowUpRight size={18}/></button></div>
   </div>
  </article>
 }
