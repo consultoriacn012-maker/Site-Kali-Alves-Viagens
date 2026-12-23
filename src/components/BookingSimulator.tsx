@@ -122,7 +122,7 @@ export default function BookingSimulator() {
     const formattedOut = formatDate(checkOut);
     const idadesStr = children > 0 ? childAges.join(', ') : 'Nenhuma';
 
-    const message = `✨ *SOLICITAÇÃO DE ORÇAMENTO - KÁLI ALVES VIAGENS* ✨
+    const message = `✨ *SOLICITAÇÃO DE ORÇAMENTO | KALI ALVES DESTINOS* ✨
 -----------------------------------------------
 👤 *Cliente:* ${clientName.trim()}
 📞 *WhatsApp:* ${clientPhone.trim()}
@@ -140,7 +140,7 @@ ${clientEmail.trim() ? `📧 *E-mail:* ${clientEmail.trim()}\n` : ''}🏨 *Hotel
 ✈️ *Estilo Identificado:* ${travelStyle.name}
 ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()}` : ''}
 -----------------------------------------------
-🏝️ _Cliente veio pelo site da Káli Alves Viagens!_`;
+🏝️ _Solicitação enviada pelo site da Kali Alves Destinos._`;
 
     const leadPayload: LeadReserva = {
       nome: clientName.trim(),
@@ -207,7 +207,7 @@ ${specialNeeds.trim() ? `\n💬 *Observações Especiais:* ${specialNeeds.trim()
             <Calculator size={16} /> Planejador Integrado
           </span>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
-            Monte Seu <span className="text-transparent bg-clip-text bg-gradient-to-r from-dourado via-yellow-200 to-dourado font-extrabold">Pacote Personalizado</span>
+            Planeje sua próxima <span className="text-transparent bg-clip-text bg-gradient-to-r from-dourado via-yellow-200 to-dourado font-extrabold">experiência</span>
           </h2>
           <div className="w-16 h-1 bg-dourado rounded-full" />
           <p className="text-gray-150 leading-relaxed font-sans font-light text-base sm:text-lg">

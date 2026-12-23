@@ -492,7 +492,7 @@ export default function HotelCatalog({ onOpenHotelDetail, activeTab, setActiveTa
               <span className="text-4xl text-gray-300">🔍</span>
               <h4 className="font-display font-bold text-xl text-azul">Nenhum hotel condiz com os filtros selecionados!</h4>
               <p className="text-gray-550 text-sm max-w-sm">
-                O Guia de Viagens sugere redefinir a busca por texto, mudar o destino ou limpar os filtros clicando abaixo.
+                Experimente buscar outro destino, alterar os filtros ou limpar a seleção.
               </p>
               <button
                 onClick={handleResetFilters}

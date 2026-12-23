@@ -1,2 +1,2 @@
 import { Mail } from 'lucide-react';
-export default function WhatsAppWidget(){return <a href="mailto:contato@kalialvesdestinos.com?subject=Planejamento%20de%20viagem" aria-label="Fale com a Káli Alves Viagens" title="Fale conosco" className="fixed bottom-6 right-6 z-[999] rounded-full bg-azul text-dourado border border-dourado/50 shadow-xl p-4 hover:scale-105 transition-transform"><Mail size={26}/></a>;}
+export default function WhatsAppWidget(){return <a href="mailto:contato@kalialvesdestinos.com?subject=Planejamento%20de%20viagem" aria-label="Fale com a Kali Alves Destinos" title="Fale conosco" className="fixed bottom-6 right-6 z-[999] rounded-full bg-azul text-dourado border border-dourado/50 shadow-xl p-4 hover:scale-105 transition-transform"><Mail size={26}/></a>;}

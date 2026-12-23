@@ -11,4 +11,4 @@ app.get('*', (req, res) => {
   if (req.accepts('html')) return res.sendFile(path.join(dist, 'index.html'));
   res.sendStatus(404);
 });
-app.listen(port, '0.0.0.0', () => console.log('Kali Alves website listening on port '+port));
+app.listen(port, '0.0.0.0', () => console.log('Kali Alves Destinos website listening on port '+port));

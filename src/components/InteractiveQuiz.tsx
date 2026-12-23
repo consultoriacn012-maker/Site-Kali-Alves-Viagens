@@ -162,7 +162,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
             Encontre o Seu Resort <span className="text-dourado">Ideal em segundos!</span>
           </h2>
           <p className="text-gray-550 max-w-lg mx-auto text-sm sm:text-base">
-            Responda às perguntas rápidas do <strong className="text-azul font-semibold">Guia de Viagens</strong> e receba sugestões perfeitamente adaptadas ao seu gosto e bolso.
+            Responda às perguntas rápidas do <strong className="text-azul font-semibold">Guia de Destinos</strong> e receba sugestões perfeitamente adaptadas ao seu gosto e bolso.
           </p>
         </div>
 
@@ -192,7 +192,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                 <div className="relative">
                   <MascotImage size="md" className="drop-shadow-lg" />
                   <span className="absolute -bottom-2 bg-azul text-dourado font-bold px-4 py-1 rounded-full text-xs shadow-md border border-dourado/20">
-                    Guia de Viagens
+                    Guia de Destinos
                   </span>
                 </div>
 
@@ -201,7 +201,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                     "Previsão de diversão e águas termais!"
                   </h3>
                   <p className="text-gray-650 leading-relaxed font-sans font-light">
-                    Olá! Vamos descobrir quais hospedagens combinam melhor com seu perfil? Responda algumas perguntas para receber sugestões personalizadas.
+                    Olá! A Kali Alves Destinos quer conhecer o seu estilo de viajar. Responda algumas perguntas para descobrir hospedagens que combinam com você.
                   </p>
                 </div>
 
@@ -377,7 +377,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                           Detalhes e Fotos
                         </button>
                         <a
-                          href={`mailto:contato@kalialvesdestinos.com?subject=Or%C3%A7amento%20de%20viagem&body=Ol%C3%A1%21+Realizei+o+Quiz+da+K%C3%A1li+Alves+Viagens+e+o+quiz+me+indicou+o+${encodeURIComponent(hotel.name)}+como+match+de+${score}%25.+Gostaria+de+um+or%C3%A7amento+especial%21`}
+                          href={`mailto:contato@kalialvesdestinos.com?subject=Or%C3%A7amento%20de%20viagem&body=Ol%C3%A1%21+Realizei+o+Quiz+da+Kali+Alves+Destinos+e+o+quiz+me+indicou+o+${encodeURIComponent(hotel.name)}+como+match+de+${score}%25.+Gostaria+de+um+or%C3%A7amento+especial%21`}
                           target="_blank"
                           rel="noreferrer"
                           className="bg-verde hover:bg-green-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all w-1/2 md:w-36 flex items-center justify-center gap-1 text-center"

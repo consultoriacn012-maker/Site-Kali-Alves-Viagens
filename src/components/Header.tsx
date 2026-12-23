@@ -7,7 +7,7 @@ export default function Header(){
   const hero=HOTELS_DATA.find(h=>h.id==='eco-towers')||HOTELS_DATA[0];
   return <header id="inicio" className="relative bg-azul text-white overflow-hidden">
     <nav className="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-5 border-b border-white/10">
-      <a href="#inicio" aria-label="Káli Alves Viagens — início"><BrandLogo/></a>
+      <a href="#inicio" aria-label="Kali Alves Destinos — início"><BrandLogo/></a>
       <div className="flex flex-wrap items-center gap-4 md:gap-6 text-sm font-medium">
         <button onClick={()=>go('sobre')} className="hover:text-dourado cursor-pointer">Quem somos</button>
         <button onClick={()=>go('hoteis')} className="hover:text-dourado cursor-pointer">Destinos</button>
@@ -17,12 +17,12 @@ export default function Header(){
     </nav>
     <div className="max-w-7xl mx-auto grid lg:grid-cols-2 items-center gap-10 px-6 py-14 md:py-24">
       <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.5}} className="space-y-7">
-        <div className="flex items-center gap-2 text-dourado text-xs uppercase tracking-[.23em]"><Plane size={16}/> Viagens personalizadas</div>
-        <h1 className="font-display text-5xl md:text-7xl leading-[1.08] font-medium">O seu próximo destino, <span className="text-dourado">do seu jeito.</span></h1>
-        <p className="text-white/80 leading-relaxed text-lg max-w-xl">Hospedagens selecionadas, destinos encantadores e experiências que combinam com você. Planeje sua próxima viagem com conforto, cuidado e atenção a cada detalhe.</p>
+        <div className="flex items-center gap-2 text-dourado text-xs uppercase tracking-[.23em]"><Plane size={16}/> Destinos & experiências</div>
+        <h1 className="font-display text-5xl md:text-7xl leading-[1.08] font-medium">Seu próximo destino, <span className="text-dourado">com a sua essência.</span></h1>
+        <p className="text-white/80 leading-relaxed text-lg max-w-xl">Descubra lugares que inspiram, hospedagens que acolhem e experiências que ficam na memória. A Kali Alves Destinos planeja cada detalhe com você, para que sua viagem seja tão especial quanto o destino.</p>
         <div className="flex flex-wrap gap-3">
           <button onClick={()=>go('hoteis')} className="bg-dourado hover:bg-white text-azul font-semibold px-6 py-4 rounded-full flex items-center gap-2 cursor-pointer">Explore os destinos <ArrowRight size={18}/></button>
-          <button onClick={()=>go('orcamento')} className="border border-white/40 hover:bg-white/10 rounded-full px-6 py-4 cursor-pointer">Planeje sua viagem</button>
+          <button onClick={()=>go('orcamento')} className="border border-white/40 hover:bg-white/10 rounded-full px-6 py-4 cursor-pointer">Planeje sua experiência</button>
         </div>
         <div className="flex flex-wrap gap-5 text-xs text-white/70 border-t border-white/10 pt-5"><span>Atendimento personalizado</span><span>Hospedagens selecionadas</span><span>Experiências em família</span></div>
       </motion.div>

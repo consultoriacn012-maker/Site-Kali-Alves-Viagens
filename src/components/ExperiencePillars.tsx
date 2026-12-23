@@ -32,7 +32,7 @@ export default function ExperiencePillars() {
       accent: 'text-dourado',
     },
     {
-      title: 'Os melhores destinos para você',
+      title: 'Destinos que combinam com você',
       description: 'Selecionamos as melhores redes hoteleiras em Caldas Novas, Olímpia, Rio Quente e Costa do Sauípe para garantir alto padrão.',
       icon: Compass,
       color: 'from-azul to-[#072E42]',
@@ -50,7 +50,7 @@ export default function ExperiencePillars() {
         {/* Modern section title */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <span className="text-dourado text-sm font-bold tracking-widest uppercase block">
-            O jeito Káli Alves de viajar
+            A essência da Kali Alves Destinos
           </span>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-azul leading-tight">
             Escolha viver histórias incomparáveis, <br />

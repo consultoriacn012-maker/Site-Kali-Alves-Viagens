@@ -102,7 +102,7 @@ export default function App() {
       {/* 3. Brand Value Badges layout (5 Pillars) */}
       <ExperiencePillars />
 
-      {/* 4. Travel Match Quiz with Guia de Viagens */}
+      {/* 4. Travel Match Quiz with Guia de Destinos */}
       <InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />
 
       {/* 5. Mascot interactive presentation */}
@@ -118,7 +118,7 @@ export default function App() {
       {/* 8. Modern site footer */}
       <Footer />
 
-      {/* 9. Floating Guia de Viagens Assistant with notification bubble */}
+      {/* 9. Floating Guia de Destinos Assistant with notification bubble */}
       <WhatsAppWidget />
 
       {/* 10. Immersive hotel profile modal overlays */}

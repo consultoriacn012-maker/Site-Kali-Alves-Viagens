@@ -187,7 +187,7 @@ export default function HotelModal({ hotel, onClose }: HotelModalProps) {
 
   // Pre-fill WhatsApp URL link generator
   const getWhatsAppLink = () => {
-    const text = `Olá! Gostaria de planejar minha viagem e fazer uma cotação especial para o hotel *${hotel.name}* (da rede ${hotel.categoryLabel}) com a Káli Alves Viagens. Aguardo contato de um consultor!`;
+    const text = `Olá! Gostaria de planejar minha viagem e fazer uma cotação especial para o hotel *${hotel.name}* (da rede ${hotel.categoryLabel}) com a Kali Alves Destinos. Aguardo contato de um consultor!`;
     return `mailto:contato@kalialvesdestinos.com?subject=Or%C3%A7amento%20de%20viagem&body=${encodeURIComponent(text)}`;
   };
 

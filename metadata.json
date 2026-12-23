@@ -1,6 +1,6 @@
 {
-  "name": "Káli Alves Viagens",
-  "description": "Portfólio de hospedagens, destinos e experiências da Káli Alves Viagens, com atendimento personalizado e simulador de orçamento.",
+  "name": "Kali Alves Destinos",
+  "description": "Descubra destinos, hotéis, resorts e experiências com a Kali Alves Destinos. Atendimento personalizado e planejamento de viagens.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
