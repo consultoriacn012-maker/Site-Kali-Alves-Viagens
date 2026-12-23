@@ -30,10 +30,10 @@ function HotelCard({hotel,onOpen}:{hotel:Hotel;onOpen:(h:Hotel)=>void}){
   </div>
   <div className="px-1 pt-4 flex flex-col flex-1">
     <p className="flex items-center gap-1.5 text-xs font-medium text-turquesa"><MapPin size={14}/>{loc.city} · {loc.state}</p>
-    <h3 className="font-display text-[1.6rem] leading-tight text-azul mt-2">{hotel.name}</h3>
+    <h3 className="font-sans font-extrabold text-[1.35rem] leading-tight text-azul mt-2">{hotel.name}</h3>
     <p className="text-sm text-azul/70 leading-relaxed mt-2 line-clamp-2">{hotel.tagline}</p>
     <div className="flex flex-wrap gap-1.5 mt-3">{hotel.features.slice(0,3).map((f,i)=><span key={i} className="ka-chip">{f}</span>)}</div>
-    <div className="mt-auto pt-5"><button onClick={()=>onOpen(hotel)} className="ka-card-link w-full"><span>Conhecer hospedagem</span><ArrowUpRight size={18}/></button></div>
+    <div className="mt-auto pt-5"><button onClick={()=>onOpen(hotel)} className="ka-card-link w-full"><span>Ver hotel e fotos</span><ArrowUpRight size={18}/></button></div>
   </div>
  </article>
 }
@@ -44,7 +44,7 @@ export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,d
  const filtered=useMemo(()=>HOTELS_DATA.filter(h=>{
    if(destination!=='todos'&&getHotelLocation(h).city!==destination)return false;
    if(activeTab!=='todos'&&h.category!==activeTab)return false;
-   if(searchTerm&&!norm([h.name,h.tagline,h.description,h.categoryLabel,getHotelLocation(h).city,...h.features].join(' ')).includes(norm(searchTerm)))return false;
+   if(searchTerm&&!norm([h.name,h.tagline,h.description,h.categoryLabel,h.bestFor,getHotelLocation(h).city,...h.features].join(' ')).includes(norm(searchTerm)))return false;
    if(feature!=='todos'){const q=norm(feature);if(!h.features.some(f=>norm(f).includes(q))&&norm(h.bestFor)!==q&&!(q==='acesso gratis'&&/acesso (?:ilimitado e )?(?:gratuito|gratis)/i.test(norm(h.tagline+' '+h.description))))return false;}
    return true;
  }),[destination,activeTab,searchTerm,feature]);
@@ -53,7 +53,7 @@ export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,d
  const hasFilters=destination!=='todos'||activeTab!=='todos'||!!searchTerm||feature!=='todos';
  return <section id="hoteis" className="bg-white py-16 md:py-24">
   <div className="ka-container">
-   <div className="flex flex-wrap items-end justify-between gap-6 mb-8"><div><span className="ka-eyebrow text-turquesa">02 / Nossa seleção</span><h2 className="ka-title mt-2">Encontre sua próxima<br className="hidden md:block"/> hospedagem.</h2></div><p className="text-azul/70 text-sm max-w-sm leading-relaxed">Explore hotéis e resorts, veja as galerias completas e escolha com calma. O seu refúgio está aqui.</p></div>
+   <div className="flex flex-wrap items-end justify-between gap-6 mb-8"><div><span className="ka-kicker">HOTÉIS & RESORTS</span><h2 className="ka-title mt-2">Seu lugar para <em>viver mais.</em></h2></div><p className="text-azul/70 text-sm max-w-sm leading-relaxed">Explore hotéis e resorts, veja as galerias completas e escolha com calma. O seu refúgio está aqui.</p></div>
    <div className="ka-filter-box">
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] gap-3">
      <label><span className="ka-field-label"><Search size={15}/> Buscar hospedagem</span><input className="ka-input w-full" type="search" value={searchTerm} onChange={e=>setSearchTerm(e.target.value)} placeholder="Nome, lazer ou destino"/></label>
@@ -65,7 +65,7 @@ export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,d
    <div className="flex justify-between items-center gap-3 mt-6 mb-8"><p className="text-sm text-azul/70" aria-live="polite"><strong className="text-azul">{filtered.length}</strong> hospedagens encontradas</p>{hasFilters&&<button onClick={reset} className="flex items-center gap-1.5 text-sm text-turquesa font-semibold cursor-pointer"><X size={15}/> Limpar filtros</button>}</div>
    <div className="space-y-12 md:space-y-16">
     {Object.entries(grouped).map(([city,hotels])=>{const showAll=expanded[city]||destination!=='todos'||!!searchTerm||activeTab!=='todos'||feature!=='todos';const visible=showAll?hotels:hotels.slice(0,3);return <div key={city}>
-      <div className="flex items-end justify-between gap-3 mb-5 border-b border-azul/10 pb-3"><div><h3 className="font-display text-3xl text-azul">{city}</h3><span className="text-xs text-azul/65">{hotels.length} hospedagens · {getHotelLocation(hotels[0]).state}</span></div>{hotels.length>3&&destination==='todos'&&!searchTerm&&activeTab==='todos'&&feature==='todos'&&<button onClick={()=>setExpanded(p=>({...p,[city]:!p[city]}))} className="text-sm font-semibold text-turquesa flex items-center gap-1 cursor-pointer">{showAll?'Mostrar menos':'Ver todas'} <ArrowUpRight size={16}/></button>}</div>
+      <div className="flex items-end justify-between gap-3 mb-5 border-b border-azul/10 pb-3"><div><h3 className="font-sans font-extrabold text-2xl text-azul">{city}</h3><span className="text-xs text-azul/65">{hotels.length} hospedagens · {getHotelLocation(hotels[0]).state}</span></div>{hotels.length>3&&destination==='todos'&&!searchTerm&&activeTab==='todos'&&feature==='todos'&&<button onClick={()=>setExpanded(p=>({...p,[city]:!p[city]}))} className="text-sm font-semibold text-turquesa flex items-center gap-1 cursor-pointer">{showAll?'Mostrar menos':'Ver todas'} <ArrowUpRight size={16}/></button>}</div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">{visible.map(h=><HotelCard key={h.id} hotel={h} onOpen={onOpenHotelDetail}/>)}</div>
     </div>})}
     {!filtered.length&&<div className="py-12 text-center rounded-2xl border border-azul/10 bg-claro"><Search className="mx-auto text-turquesa mb-4" size={32}/><h3 className="font-display text-2xl">Nenhuma hospedagem encontrada.</h3><p className="mt-2 text-sm text-azul/70">Experimente outro destino ou filtro.</p><button onClick={reset} className="ka-secondary mt-5">Limpar filtros</button></div>}
