@@ -23,6 +23,12 @@ export default function App() {
   });
   const [activeTab, setActiveTab] = useState<'todos' | 'lagoa' | 'diroma' | 'viver-caldas' | 'olimpia' | 'sauipe' | 'rio-quente' | 'ctc' | 'wam' | 'beach-park' | 'amarante'>('todos');
 
+  const [destination,setDestination]=useState('todos');
+  const [catalogQuery,setCatalogQuery]=useState('');
+  const explore=(city:string,query='')=>{
+    setDestination(city);setCatalogQuery(query);setActiveTab('todos');
+    requestAnimationFrame(()=>document.getElementById('hoteis')?.scrollIntoView({behavior:'smooth'}));
+  };
   // Sync selectedHotel change to the URL query parameter
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -90,26 +96,21 @@ export default function App() {
   return (
     <div className="min-h-screen bg-claro text-slate-800 font-sans antialiased overflow-x-hidden">
       {/* 1. Hero banner and navigation */}
-      <Header />
+      <Header onExplore={explore} />
 
       {/* 2. Complete Hotel Dual-Chain catalog (Portfolio) */}
       <HotelCatalog 
         onOpenHotelDetail={handleOpenHotelDetail} 
         activeTab={activeTab}
         setActiveTab={setActiveTab}
+        destination={destination} setDestination={setDestination}
+        searchTerm={catalogQuery} setSearchTerm={setCatalogQuery}
       />
 
-      {/* 3. Brand Value Badges layout (5 Pillars) */}
       <ExperiencePillars />
-
-      {/* 4. Travel Match Quiz with Guia de Destinos */}
       <InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />
-
-      {/* 5. Mascot interactive presentation */}
-      <MascotSection />
-
-      {/* 6. Customized price calculator & WhatsApp request generator */}
       <BookingSimulator />
+      <MascotSection />
 
 
       {/* Trust section Cadastur */}
