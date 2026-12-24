@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import Header from './components/Header';
+import Header, { type TripPreferences } from './components/Header';
 import ExperiencePillars from './components/ExperiencePillars';
 import InteractiveQuiz from './components/InteractiveQuiz';
 import MascotSection from './components/MascotSection';
@@ -25,10 +25,12 @@ export default function App() {
 
   const [destination,setDestination]=useState('todos');
   const [catalogQuery,setCatalogQuery]=useState('');
+  const [profile,setProfile]=useState('todos');
+  const [trip,setTrip]=useState<TripPreferences|null>(null);
   const [quoteHotel,setQuoteHotel]=useState<{id:string,revision:number}|null>(null);
   const quote=(hotel:Hotel)=>{setQuoteHotel(prev=>({id:hotel.id,revision:(prev?.revision||0)+1}));setSelectedHotel(null);requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('orcamento')?.scrollIntoView({behavior:'smooth'})));};
-  const explore=(city:string,query='')=>{
-    setDestination(city);setCatalogQuery(query);setActiveTab('todos');
+  const explore=(city:string,query='',profile='todos',preferences?:TripPreferences)=>{
+    setDestination(city);setCatalogQuery(query);setActiveTab('todos');setProfile(profile);if(preferences)setTrip(preferences);
     requestAnimationFrame(()=>document.getElementById('hoteis')?.scrollIntoView({behavior:'smooth'}));
   };
   // Sync selectedHotel change to the URL query parameter
@@ -107,11 +109,12 @@ export default function App() {
         setActiveTab={setActiveTab}
         destination={destination} setDestination={setDestination}
         searchTerm={catalogQuery} setSearchTerm={setCatalogQuery}
+        profile={profile} setProfile={setProfile} trip={trip} onQuote={quote}
       />
 
       <ExperiencePillars />
       <InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />
-      <BookingSimulator preferredHotel={quoteHotel} />
+      <BookingSimulator preferredHotel={quoteHotel} trip={trip} />
       <MascotSection />
 
 

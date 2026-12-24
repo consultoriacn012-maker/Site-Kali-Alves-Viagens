@@ -4,8 +4,9 @@ import { Calendar, Users, Calculator, MessageSquare, Compass, Gift, Ticket, Load
 import { HOTELS_DATA } from '../data/hotelsData';
 import { supabase } from '../lib/supabaseClient';
 import { LeadReserva } from '../types';
+import type { TripPreferences } from './Header';
 
-export default function BookingSimulator({preferredHotel}:{preferredHotel?:{id:string,revision:number}|null}) {
+export default function BookingSimulator({preferredHotel,trip}:{preferredHotel?:{id:string,revision:number}|null;trip?:TripPreferences|null}) {
   const [selectedHotelId, setSelectedHotelId] = useState(HOTELS_DATA[0].id);
   useEffect(()=>{if(preferredHotel)setSelectedHotelId(preferredHotel.id);},[preferredHotel]);
   const [adults, setAdults] = useState(2);
@@ -19,6 +20,7 @@ export default function BookingSimulator({preferredHotel}:{preferredHotel?:{id:s
   const [clientPhone, setClientPhone] = useState('');
   const [clientEmail, setClientEmail] = useState('');
   const [childAges, setChildAges] = useState<string[]>([]);
+  useEffect(()=>{if(trip){setCheckIn(trip.checkIn);setCheckOut(trip.checkOut);setAdults(trip.adults);setChildren(trip.children);setChildAges(prev=>Array.from({length:trip.children},(_,i)=>prev[i]||''));}},[trip]);
 
   // Action flow states
   const [isLoading, setIsLoading] = useState(false);
