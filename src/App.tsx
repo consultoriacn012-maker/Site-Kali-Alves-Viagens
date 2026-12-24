@@ -104,7 +104,10 @@ export default function App() {
       {/* 1. Hero banner and navigation */}
       <Header onExplore={explore} selectedCity={destination} selectedQuery={catalogQuery} selectedProfile={profile} selectedNetwork={activeTab} selectedFeature={feature} searchRevision={searchRevision} />
 
-      {/* 2. Complete Hotel Dual-Chain catalog (Portfolio) */}
+      {/* Campanhas e curadoria — a busca leva diretamente aos resultados abaixo. */}
+      <ExperiencePillars onExplore={explore} onOpen={handleOpenHotelDetail} onQuote={quote} />
+
+      {/* Catálogo de hospedagens */}
       <HotelCatalog 
         onOpenHotelDetail={handleOpenHotelDetail} 
         activeTab={activeTab}
@@ -114,7 +117,6 @@ export default function App() {
         profile={profile} setProfile={setProfile} trip={trip} onQuote={quote} feature={feature} setFeature={setFeature} searchRevision={searchRevision}
       />
 
-      <ExperiencePillars onExplore={explore} onOpen={handleOpenHotelDetail} onQuote={quote} />
       <InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />
       <BookingSimulator preferredHotel={quoteHotel} trip={trip} />
       <MascotSection />
