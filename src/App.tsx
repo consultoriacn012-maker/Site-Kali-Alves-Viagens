@@ -26,11 +26,13 @@ export default function App() {
   const [destination,setDestination]=useState('todos');
   const [catalogQuery,setCatalogQuery]=useState('');
   const [profile,setProfile]=useState('todos');
+  const [feature,setFeature]=useState('todos');
+  const [searchRevision,setSearchRevision]=useState(0);
   const [trip,setTrip]=useState<TripPreferences|null>(null);
   const [quoteHotel,setQuoteHotel]=useState<{id:string,revision:number}|null>(null);
   const quote=(hotel:Hotel)=>{setQuoteHotel(prev=>({id:hotel.id,revision:(prev?.revision||0)+1}));setSelectedHotel(null);requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('orcamento')?.scrollIntoView({behavior:'smooth'})));};
-  const explore=(city:string,query='',profile='todos',preferences?:TripPreferences)=>{
-    setDestination(city);setCatalogQuery(query);setActiveTab('todos');setProfile(profile);if(preferences)setTrip(preferences);
+  const explore=(city:string,query='',profile='todos',preferences?:TripPreferences,network:typeof activeTab='todos',feature='todos')=>{
+    setDestination(city);setCatalogQuery(query);setActiveTab(network);setProfile(profile);setFeature(feature);setSearchRevision(v=>v+1);if(preferences)setTrip(preferences);
     requestAnimationFrame(()=>document.getElementById('hoteis')?.scrollIntoView({behavior:'smooth'}));
   };
   // Sync selectedHotel change to the URL query parameter
@@ -100,7 +102,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-claro text-slate-800 font-sans antialiased overflow-x-hidden">
       {/* 1. Hero banner and navigation */}
-      <Header onExplore={explore} />
+      <Header onExplore={explore} selectedCity={destination} selectedQuery={catalogQuery} selectedProfile={profile} selectedNetwork={activeTab} selectedFeature={feature} searchRevision={searchRevision} />
 
       {/* 2. Complete Hotel Dual-Chain catalog (Portfolio) */}
       <HotelCatalog 
@@ -109,7 +111,7 @@ export default function App() {
         setActiveTab={setActiveTab}
         destination={destination} setDestination={setDestination}
         searchTerm={catalogQuery} setSearchTerm={setCatalogQuery}
-        profile={profile} setProfile={setProfile} trip={trip} onQuote={quote}
+        profile={profile} setProfile={setProfile} trip={trip} onQuote={quote} feature={feature} setFeature={setFeature} searchRevision={searchRevision}
       />
 
       <ExperiencePillars />
