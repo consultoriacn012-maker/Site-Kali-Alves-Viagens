@@ -114,7 +114,7 @@ export default function App() {
         profile={profile} setProfile={setProfile} trip={trip} onQuote={quote} feature={feature} setFeature={setFeature} searchRevision={searchRevision}
       />
 
-      <ExperiencePillars />
+      <ExperiencePillars onExplore={explore} onOpen={handleOpenHotelDetail} onQuote={quote} />
       <InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />
       <BookingSimulator preferredHotel={quoteHotel} trip={trip} />
       <MascotSection />

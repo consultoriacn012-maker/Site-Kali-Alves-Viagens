@@ -7,6 +7,9 @@ import type { TripPreferences } from './Header';
 type Tab = 'todos'|Hotel['category'];
 interface HotelCatalogProps { onOpenHotelDetail:(hotel:Hotel)=>void;activeTab:Tab;setActiveTab:(tab:Tab)=>void;destination:string;setDestination:(v:string)=>void;searchTerm:string;setSearchTerm:(v:string)=>void;profile:string;setProfile:(v:string)=>void;trip:TripPreferences|null;onQuote:(h:Hotel)=>void;feature:string;setFeature:(v:string)=>void;searchRevision:number }
 export const getHotelLocation=(hotel:{category:string;id:string})=>{
+  if(hotel.id==='wam-dom-pedro-laguna')return {city:'Aquiraz',state:'CE'};
+  if(hotel.id==='wam-buzios-beach-resort')return {city:'Búzios',state:'RJ'};
+  if(hotel.id==='wam-ondas-praia-resort')return {city:'Porto Seguro',state:'BA'};
   switch(hotel.category){
     case 'rio-quente':return {city:'Rio Quente',state:'GO'};
     case 'olimpia':return {city:'Olímpia',state:'SP'};
@@ -22,7 +25,7 @@ const locations=Array.from(new Set(HOTELS_DATA.map(h=>getHotelLocation(h).city))
 function HotelCard({hotel,onOpen,onQuote}:{hotel:Hotel;onOpen:(h:Hotel)=>void;onQuote:(h:Hotel)=>void}){
  const [photo,setPhoto]=useState(0);const loc=getHotelLocation(hotel);
  const move=(step:number)=>setPhoto((p)=>(p+step+hotel.images.length)%hotel.images.length);
- return <article id={'hotel-card-'+hotel.id} className="ka-hotel-card group">
+ return <article id={'hotel-card-'+hotel.id} className="ka-hotel-card ka-hotel-bright group">
   <div className="relative aspect-[4/3] overflow-hidden rounded-[1rem] bg-azul/5">
     <button className="w-full h-full block cursor-pointer" onClick={()=>onOpen(hotel)} aria-label={'Ver fotos e detalhes de '+hotel.name}><img src={hotel.images[photo]} alt={hotel.name+' — foto '+(photo+1)} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500"/></button>
     <span className="absolute top-3 left-3 bg-white/95 text-azul rounded-full px-3 py-1.5 text-[10px] font-semibold shadow-sm pointer-events-none">{hotel.categoryLabel}</span>
@@ -33,7 +36,7 @@ function HotelCard({hotel,onOpen,onQuote}:{hotel:Hotel;onOpen:(h:Hotel)=>void;on
     <p className="flex items-center gap-1.5 text-xs font-medium text-turquesa"><MapPin size={14}/>{loc.city} · {loc.state}</p>
     <h3 className="font-sans font-extrabold text-[1.35rem] leading-tight text-azul mt-2">{hotel.name}</h3>
     <p className="text-sm text-azul/70 leading-relaxed mt-2 line-clamp-2">{hotel.tagline}</p>
-    <div className="flex flex-wrap gap-1.5 mt-3">{hotel.features.slice(0,3).map((f,i)=><span key={i} className="ka-chip">{f}</span>)}</div>
+    <div className="ka-hotel-benefits">{hotel.features.slice(0,3).map((f,i)=><span key={i}><span aria-hidden="true">✓</span>{f}</span>)}</div>
     <div className="mt-auto pt-5 ka-hotel-actions"><button onClick={()=>onOpen(hotel)} className="ka-hotel-more"><span>Ver hotel e fotos</span><ArrowUpRight size={17}/></button><button onClick={()=>onQuote(hotel)} className="ka-hotel-quote">Solicitar cotação <ArrowUpRight size={17}/></button></div>
   </div>
  </article>
@@ -55,7 +58,7 @@ export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,d
  const hasFilters=destination!=='todos'||activeTab!=='todos'||!!searchTerm||feature!=='todos'||profile!=='todos';
  return <section id="hoteis" className="bg-white py-16 md:py-24">
   <div className="ka-container">
-   <div className="flex flex-wrap items-end justify-between gap-6 mb-8"><div><span className="ka-kicker">HOTÉIS & RESORTS</span><h2 className="ka-title mt-2">Seu lugar para <em>viver mais.</em></h2></div><p className="text-azul/70 text-sm max-w-sm leading-relaxed">Explore hotéis e resorts, veja as galerias completas e escolha com calma. O seu refúgio está aqui.</p></div>
+   <div className="flex flex-wrap items-end justify-between gap-6 mb-8"><div><span className="ka-kicker">HOTÉIS & RESORTS</span><h2 className="ka-title mt-2">Hospedagens que <em>encantam.</em></h2></div><p className="text-azul/70 text-sm max-w-sm leading-relaxed">Explore hotéis e resorts, veja as galerias completas e escolha com calma. O seu refúgio está aqui.</p></div>
    <div className="ka-results-toolbar"><div><span className="ka-results-label">SUA SELEÇÃO</span><h3>{destination==='todos'?'Todos os destinos':destination}</h3><div className="ka-results-tags">{searchTerm&&<span>{searchTerm}</span>}{profile!=='todos'&&<span>{({familia:'Família',casal:'Casais',luxo:'Premium',grupo:'Grupos',economico:'Econômico'} as Record<string,string>)[profile]}</span>}{activeTab!=='todos'&&<span>{networks.find(([id])=>id===activeTab)?.[1]||activeTab}</span>}{feature!=='todos'&&<span>{feature}</span>}</div></div><button onClick={()=>document.getElementById('busca')?.scrollIntoView({behavior:'smooth',block:'start'})} className="ka-secondary"><Search size={17}/> Alterar busca</button></div>
    {trip&&<div className="ka-trip-summary"><strong>Seu planejamento</strong><span>{trip.adults} adulto(s) · {trip.children} criança(s){trip.checkIn? " · "+trip.checkIn.split("-").reverse().join("/"):""}{trip.checkOut?" a "+trip.checkOut.split("-").reverse().join("/"):""}</span><small>Datas e hóspedes serão preenchidos na cotação. A busca não verifica disponibilidade em tempo real.</small></div>}
    <div className="flex justify-between items-center gap-3 mt-6 mb-8"><p className="text-sm text-azul/70" aria-live="polite"><strong className="text-azul">{filtered.length}</strong> hospedagens encontradas</p>{hasFilters&&<button onClick={reset} className="flex items-center gap-1.5 text-sm text-turquesa font-semibold cursor-pointer"><X size={15}/> Ver todos os hotéis</button>}</div>
