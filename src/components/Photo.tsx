@@ -1,0 +1,19 @@
+import { useState, type ImgHTMLAttributes } from 'react';
+import manifest from '../generated/photoManifest.json';
+type Props=Omit<ImgHTMLAttributes<HTMLImageElement>,'src'|'srcSet'|'loading'|'fetchPriority'>&{src:string;priority?:boolean;maxWidth?:number;sizes?:string};
+const widths=[160,320,480,640,768,960,1200,1600,1920];
+const localPhotos=manifest as Record<string,{w:number;path:string}[]>;
+function optimized(src:string,width:number){return 'https://wsrv.nl/?url='+encodeURIComponent(src)+'&w='+width+'&we&output=webp&q=76&maxage=7d'}
+function Picture({src,priority=false,maxWidth=960,sizes='100vw',className='',alt='',...props}:Props){
+ const [status,setStatus]=useState<'local'|'optimized'|'original'|'unavailable'>('local');
+ const [loaded,setLoaded]=useState(false);
+ const remote=/^https:\/\/(i\.postimg\.cc|images\.unsplash\.com)\//i.test(src||'');
+ const available=(localPhotos[src]||[]).filter(x=>x.w<=maxWidth);
+ const useLocal=status==='local'&&remote&&maxWidth>=480&&maxWidth<=1600&&available.length>0;
+ const useOptimized=remote&&(status==='optimized'||(status==='local'&&!useLocal));
+ const candidates=Array.from(new Set([...widths.filter(w=>w<=maxWidth),maxWidth]));
+ const url=!src||status==='unavailable'?'/photo-unavailable.svg':useLocal?available[available.length-1].path:useOptimized?optimized(src,maxWidth):src;
+ const srcSet=useLocal?available.map(x=>x.path+' '+x.w+'w').join(', '):useOptimized?candidates.map(w=>optimized(src,w)+' '+w+'w').join(', '):undefined;
+ return <img {...props} alt={alt} src={url} srcSet={srcSet} sizes={srcSet?sizes:undefined} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'} decoding="async" referrerPolicy="no-referrer" className={className+' ka-photo '+(loaded?'ka-photo-ready':'ka-photo-pending')} onLoad={()=>setLoaded(true)} onError={()=>{if(status==='unavailable')return;setLoaded(false);setStatus(useLocal?'optimized':useOptimized?'original':'unavailable')}}/>;
+}
+export default function Photo(props:Props){return <Picture key={props.src} {...props}/>}

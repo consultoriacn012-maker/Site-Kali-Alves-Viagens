@@ -588,3 +588,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1100px){.ka-splash-stage{min-height:475px;}.ka-splash-stage .ka-stage-copy h1{font-size:clamp(3rem,5vw,4.8rem);}.ka-featured-image{height:205px;}.ka-adventure-content{padding:18px;}}
 @media(max-width:700px){.ka-splash-stage{min-height:420px;display:block;padding-bottom:0;}.ka-splash-stage .ka-stage-visual{clip-path:none;margin:0;}.ka-splash-stage .ka-stage-text,.ka-splash-stage.ka-campaign-ocean .ka-stage-text,.ka-splash-stage.ka-campaign-sun .ka-stage-text{background:linear-gradient(90deg,#052c40dd,#007b836e 70%,transparent);min-height:420px;padding:27px 20px 85px;}.ka-splash-stage .ka-stage-copy h1{font-size:clamp(2.65rem,10vw,3.8rem);}.ka-splash-stage .ka-stage-copy p{font-size:13px;}.ka-splash-stage .ka-stage-controls{bottom:46px;}.ka-splash-wave{height:28px;}.ka-splash-route{display:none;}.ka-plan-form{padding:15px;}.ka-profile-section,.ka-dest-bright,.ka-adventure-section,.ka-featured-section,.ka-service-band{padding-block:42px;}.ka-adventure-grid,.ka-featured-grid{grid-template-columns:1fr;gap:15px;}.ka-adventure-image,.ka-featured-image{height:220px;}.ka-group-inner{grid-template-columns:1fr;gap:20px;padding-block:34px;}.ka-group-image{height:235px;}.ka-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}.ka-service-grid>div{padding:13px;}.ka-service-grid strong{font-size:13px;}.ka-proof-strip svg{padding:8px;}.ka-splash-actions{gap:9px;}.ka-splash-secondary{font-size:11px;}}
 @media(prefers-reduced-motion:reduce){.ka-adventure-card,.ka-featured-card,.ka-adventure-image img,.ka-featured-image img{transition:none!important;}}
+
+/* Search-first customer journey and lightweight photos */
+.ka-journey{display:flex;flex-direction:column;}
+.ka-journey>.ka-topline{order:-4;}
+.ka-journey>.ka-journey-nav{order:-3;}
+.ka-journey>.ka-fast-search{order:-2;padding-top:18px;padding-bottom:20px;}
+.ka-journey>.ka-splash-stage{order:-1;}
+.ka-fast-search .ka-plan-form{padding:17px 22px;}
+.ka-fast-search .ka-plan-title{margin-bottom:12px;}
+.ka-fast-search .ka-plan-fields label>span{font-size:11px;}
+.ka-fast-search .ka-plan-fields input,.ka-fast-search .ka-plan-fields select{font-size:14px;min-height:48px;}
+.ka-search-options{display:flex;flex-wrap:wrap;gap:15px;margin-top:8px;}
+.ka-search-options:empty{display:none;}
+.ka-date-clear{color:#00757a;font-size:11px;font-weight:800;text-decoration:underline;cursor:pointer;}
+.ka-search-error{background:#fff1ef;color:#9b2c2c;border-radius:8px;padding:9px 12px;font-size:12px;margin-top:10px;}
+.ka-direct-results{background:#fff;padding:18px 0 48px;outline:none;min-height:260px;}
+.ka-direct-results .ka-results-toolbar{padding-top:10px;border-top:0;}
+.ka-direct-results .ka-results-toolbar h3{font-size:clamp(1.45rem,3vw,2.4rem);}
+.ka-direct-results .ka-trip-summary{background:#edf9f6;border-left:4px solid #008d91;margin-top:12px;}
+.ka-photo{background-color:#e1f1ef;}
+.ka-photo-pending{background-image:linear-gradient(110deg,#e0efec 8%,#f5faf9 45%,#e0efec 72%);background-size:200% 100%;animation:kaPhotoPulse 1.7s linear infinite;}
+.ka-photo-ready{background-image:none;}
+@keyframes kaPhotoPulse{from{background-position:150% 0}to{background-position:-100% 0}}
+.ka-detail-thumbs .ka-thumb-nav{width:34px;display:grid;place-items:center;background:#e1f3ef;color:#00757a;opacity:1;border:1px solid #a9d1cd;}
+.ka-light-thumbs .ka-thumb-nav{background:#072e42;color:#fff;border:1px solid #fff5;}
+@media(max-width:700px){.ka-journey>.ka-fast-search{padding-top:12px;padding-bottom:15px;}.ka-fast-search .ka-plan-form{padding:13px;}.ka-fast-search .ka-plan-title h2{font-size:17px;}.ka-fast-search .ka-plan-title p{font-size:11px;}.ka-fast-search .ka-plan-fields input,.ka-fast-search .ka-plan-fields select{font-size:16px;min-height:45px;}.ka-fast-search .ka-plan-fields{gap:9px;}.ka-fast-search .ka-plan-fields label>span{font-size:10px;}.ka-fast-search .ka-plan-note{font-size:10px;}.ka-fast-search .ka-search-extra-fields input,.ka-fast-search .ka-search-extra-fields select{font-size:16px;}.ka-direct-results{padding-top:8px;}}
+@media(prefers-reduced-motion:reduce){.ka-photo-pending{animation:none!important;}}

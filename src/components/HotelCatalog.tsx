@@ -3,9 +3,10 @@ import { ArrowUpRight, MapPin, Search, SlidersHorizontal, X, ChevronLeft, Chevro
 import { HOTELS_DATA } from '../data/hotelsData';
 import { Hotel } from '../types';
 import type { TripPreferences } from './Header';
+import Photo from './Photo';
 
 type Tab = 'todos'|Hotel['category'];
-interface HotelCatalogProps { onOpenHotelDetail:(hotel:Hotel)=>void;activeTab:Tab;setActiveTab:(tab:Tab)=>void;destination:string;setDestination:(v:string)=>void;searchTerm:string;setSearchTerm:(v:string)=>void;profile:string;setProfile:(v:string)=>void;trip:TripPreferences|null;onQuote:(h:Hotel)=>void;feature:string;setFeature:(v:string)=>void;searchRevision:number }
+interface HotelCatalogProps { onOpenHotelDetail:(hotel:Hotel)=>void;activeTab:Tab;setActiveTab:(tab:Tab)=>void;destination:string;setDestination:(v:string)=>void;searchTerm:string;setSearchTerm:(v:string)=>void;profile:string;setProfile:(v:string)=>void;trip:TripPreferences|null;onQuote:(h:Hotel)=>void;feature:string;setFeature:(v:string)=>void;searchRevision:number;searchMode:boolean;limit:number;onMore:()=>void }
 export const getHotelLocation=(hotel:{category:string;id:string})=>{
   if(hotel.id==='wam-dom-pedro-laguna')return {city:'Aquiraz',state:'CE'};
   if(hotel.id==='wam-buzios-beach-resort')return {city:'Búzios',state:'RJ'};
@@ -22,12 +23,12 @@ export const getHotelLocation=(hotel:{category:string;id:string})=>{
 const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const quick=[['Todos','todos'],['Parque grátis','Acesso Grátis'],['Piscinas 24h','Piscinas 24h'],['Recreação','Recreação'],['Casais','casal'],['Famílias','família']];
 const locations=Array.from(new Set(HOTELS_DATA.map(h=>getHotelLocation(h).city)));
-function HotelCard({hotel,onOpen,onQuote}:{hotel:Hotel;onOpen:(h:Hotel)=>void;onQuote:(h:Hotel)=>void}){
+function HotelCard({hotel,onOpen,onQuote,priority=false}:{hotel:Hotel;onOpen:(h:Hotel)=>void;onQuote:(h:Hotel)=>void;priority?:boolean}){
  const [photo,setPhoto]=useState(0);const loc=getHotelLocation(hotel);
  const move=(step:number)=>setPhoto((p)=>(p+step+hotel.images.length)%hotel.images.length);
  return <article id={'hotel-card-'+hotel.id} className="ka-hotel-card ka-hotel-bright group">
   <div className="relative aspect-[4/3] overflow-hidden rounded-[1rem] bg-azul/5">
-    <button className="w-full h-full block cursor-pointer" onClick={()=>onOpen(hotel)} aria-label={'Ver fotos e detalhes de '+hotel.name}><img src={hotel.images[photo]} alt={hotel.name+' — foto '+(photo+1)} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500"/></button>
+    <button className="w-full h-full block cursor-pointer" onClick={()=>onOpen(hotel)} aria-label={'Ver fotos e detalhes de '+hotel.name}><Photo src={hotel.images[photo]} alt={hotel.name+' — foto '+(photo+1)} priority={priority&&photo===0} sizes="(max-width:639px) 94vw, (max-width:1023px) 46vw, 30vw" maxWidth={960} className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500"/></button>
     <span className="absolute top-3 left-3 bg-white/95 text-azul rounded-full px-3 py-1.5 text-[10px] font-semibold shadow-sm pointer-events-none">{hotel.categoryLabel}</span>
     {hotel.images.length>1&&<><button aria-label="Foto anterior" onClick={()=>move(-1)} className="ka-gallery-arrow left-2"><ChevronLeft size={19}/></button><button aria-label="Próxima foto" onClick={()=>move(1)} className="ka-gallery-arrow right-2"><ChevronRight size={19}/></button></>}
     <span className="absolute right-3 bottom-3 flex items-center gap-1.5 bg-black/60 text-white px-2.5 py-1.5 rounded-full text-xs"><Images size={13}/>{photo+1}/{hotel.images.length}</span>
@@ -41,7 +42,7 @@ function HotelCard({hotel,onOpen,onQuote}:{hotel:Hotel;onOpen:(h:Hotel)=>void;on
   </div>
  </article>
 }
-export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,destination,setDestination,searchTerm,setSearchTerm,profile,setProfile,trip,onQuote,feature,setFeature,searchRevision}:HotelCatalogProps){
+export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,destination,setDestination,searchTerm,setSearchTerm,profile,setProfile,trip,onQuote,feature,setFeature,searchRevision,searchMode,limit,onMore}:HotelCatalogProps){
  const [expanded,setExpanded]=useState<Record<string,boolean>>({});
  useEffect(()=>{setExpanded({});},[searchRevision]);
  const networks=useMemo(()=>Array.from(new Map(HOTELS_DATA.filter(h=>destination==='todos'||getHotelLocation(h).city===destination).map(h=>[h.category,h.categoryLabel])).entries()),[destination]);
@@ -56,14 +57,15 @@ export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,d
  const grouped=useMemo(()=>filtered.reduce<Record<string,Hotel[]>>((acc,h)=>{const city=getHotelLocation(h).city;(acc[city]??=[]).push(h);return acc;},{}),[filtered]);
  const reset=()=>{setDestination('todos');setActiveTab('todos');setSearchTerm('');setProfile('todos');setFeature('todos');setExpanded({});};
  const hasFilters=destination!=='todos'||activeTab!=='todos'||!!searchTerm||feature!=='todos'||profile!=='todos';
- return <section id="hoteis" className="bg-white py-16 md:py-24">
+ return <section id="hoteis" tabIndex={-1} className={searchMode?"ka-direct-results":"bg-white py-16 md:py-24"}>
   <div className="ka-container">
-   <div className="flex flex-wrap items-end justify-between gap-6 mb-8"><div><span className="ka-kicker">HOTÉIS & RESORTS</span><h2 className="ka-title mt-2">Hospedagens que <em>encantam.</em></h2></div><p className="text-azul/70 text-sm max-w-sm leading-relaxed">Explore hotéis e resorts, veja as galerias completas e escolha com calma. O seu refúgio está aqui.</p></div>
-   <div className="ka-results-toolbar"><div><span className="ka-results-label">SUA SELEÇÃO</span><h3>{destination==='todos'?'Todos os destinos':destination}</h3><div className="ka-results-tags">{searchTerm&&<span>{searchTerm}</span>}{profile!=='todos'&&<span>{({familia:'Família',casal:'Casais',luxo:'Premium',grupo:'Grupos',economico:'Econômico'} as Record<string,string>)[profile]}</span>}{activeTab!=='todos'&&<span>{networks.find(([id])=>id===activeTab)?.[1]||activeTab}</span>}{feature!=='todos'&&<span>{feature}</span>}</div></div><button onClick={()=>document.getElementById('busca')?.scrollIntoView({behavior:'smooth',block:'start'})} className="ka-secondary"><Search size={17}/> Alterar busca</button></div>
+   {!searchMode&&<div className="flex flex-wrap items-end justify-between gap-6 mb-8"><div><span className="ka-kicker">HOTÉIS & RESORTS</span><h2 className="ka-title mt-2">Hospedagens que <em>encantam.</em></h2></div><p className="text-azul/70 text-sm max-w-sm leading-relaxed">Explore hotéis e resorts, veja as galerias completas e escolha com calma. O seu refúgio está aqui.</p></div>}
+   <div className="ka-results-toolbar"><div><span className="ka-results-label">{searchMode?"RESULTADOS DA BUSCA":"SUA SELEÇÃO"}</span><h3>{destination==='todos'?'Todos os destinos':destination}</h3><div className="ka-results-tags">{searchTerm&&<span>{searchTerm}</span>}{profile!=='todos'&&<span>{({familia:'Família',casal:'Casais',luxo:'Premium',grupo:'Grupos',economico:'Econômico'} as Record<string,string>)[profile]}</span>}{activeTab!=='todos'&&<span>{networks.find(([id])=>id===activeTab)?.[1]||activeTab}</span>}{feature!=='todos'&&<span>{feature}</span>}</div></div><button onClick={()=>document.getElementById('busca')?.scrollIntoView({behavior:'smooth',block:'start'})} className="ka-secondary"><Search size={17}/> Alterar busca</button></div>
    {trip&&<div className="ka-trip-summary"><strong>Seu planejamento</strong><span>{trip.adults} adulto(s) · {trip.children} criança(s){trip.checkIn? " · "+trip.checkIn.split("-").reverse().join("/"):""}{trip.checkOut?" a "+trip.checkOut.split("-").reverse().join("/"):""}</span><small>Datas e hóspedes serão preenchidos na cotação. A busca não verifica disponibilidade em tempo real.</small></div>}
    <div className="flex justify-between items-center gap-3 mt-6 mb-8"><p className="text-sm text-azul/70" aria-live="polite"><strong className="text-azul">{filtered.length}</strong> hospedagens encontradas</p>{hasFilters&&<button onClick={reset} className="flex items-center gap-1.5 text-sm text-turquesa font-semibold cursor-pointer"><X size={15}/> Ver todos os hotéis</button>}</div>
    <div className="space-y-12 md:space-y-16">
-    {Object.entries(grouped).map(([city,hotels])=>{const showAll=expanded[city]||destination!=='todos'||!!searchTerm||activeTab!=='todos'||feature!=='todos'||profile!=='todos';const visible=showAll?hotels:hotels.slice(0,3);return <div key={city}>
+    {searchMode&&filtered.length>0&&<><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">{filtered.slice(0,limit).map((h,i)=><HotelCard key={h.id} hotel={h} priority={i<3} onOpen={onOpenHotelDetail} onQuote={onQuote}/>)}</div>{limit<filtered.length&&<div className="flex flex-col items-center gap-2"><span className="text-sm text-azul/70">Exibindo {Math.min(limit,filtered.length)} de {filtered.length} hospedagens</span><button className="ka-convert-button" onClick={onMore}>Carregar mais hotéis <ArrowUpRight size={17}/></button></div>}</>}
+    {!searchMode&&Object.entries(grouped).map(([city,hotels])=>{const showAll=expanded[city]||destination!=='todos'||!!searchTerm||activeTab!=='todos'||feature!=='todos'||profile!=='todos';const visible=showAll?hotels:hotels.slice(0,3);return <div key={city}>
       <div className="flex items-end justify-between gap-3 mb-5 border-b border-azul/10 pb-3"><div><h3 className="font-sans font-extrabold text-2xl text-azul">{city}</h3><span className="text-xs text-azul/65">{hotels.length} hospedagens · {getHotelLocation(hotels[0]).state}</span></div>{hotels.length>3&&destination==='todos'&&!searchTerm&&activeTab==='todos'&&feature==='todos'&&profile==='todos'&&<button onClick={()=>setExpanded(p=>({...p,[city]:!p[city]}))} className="text-sm font-semibold text-turquesa flex items-center gap-1 cursor-pointer">{showAll?'Mostrar menos':'Ver todas'} <ArrowUpRight size={16}/></button>}</div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">{visible.map(h=><HotelCard key={h.id} hotel={h} onOpen={onOpenHotelDetail} onQuote={onQuote}/>)}</div>
     </div>})}

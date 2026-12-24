@@ -1,3 +1,4 @@
+import Photo from './Photo';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, ArrowRight, ArrowLeft, RefreshCw, Check, Star, HelpCircle } from 'lucide-react';
@@ -343,8 +344,7 @@ export default function InteractiveQuiz({ onOpenHotelDetail }: InteractiveQuizPr
                       {/* Left: Score Badge & Hotel Image */}
                       <div className="flex items-center gap-4">
                         <div className="relative shrink-0">
-                          <img 
-                            src={hotel.images[0]} 
+                          <Photo sizes="(max-width:640px) 90vw, 240px" maxWidth={640} src={hotel.images[0]} 
                             alt={hotel.name} 
                             className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-200 shadow-inner" 
                             referrerPolicy="no-referrer"

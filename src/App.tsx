@@ -28,13 +28,16 @@ export default function App() {
   const [profile,setProfile]=useState('todos');
   const [feature,setFeature]=useState('todos');
   const [searchRevision,setSearchRevision]=useState(0);
+  const [showResults,setShowResults]=useState(false);
+  const [resultLimit,setResultLimit]=useState(9);
+  const backToHome=(target?:string)=>{setShowResults(false);requestAnimationFrame(()=>{if(target){document.getElementById(target)?.scrollIntoView({behavior:'instant'});}else{window.scrollTo({top:0,behavior:'instant'});}});};
   const [trip,setTrip]=useState<TripPreferences|null>(null);
   const [quoteHotel,setQuoteHotel]=useState<{id:string,revision:number}|null>(null);
   const quote=(hotel:Hotel)=>{setQuoteHotel(prev=>({id:hotel.id,revision:(prev?.revision||0)+1}));setSelectedHotel(null);requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('orcamento')?.scrollIntoView({behavior:'smooth'})));};
   const explore=(city:string,query='',profile='todos',preferences?:TripPreferences,network:typeof activeTab='todos',feature='todos')=>{
-    setDestination(city);setCatalogQuery(query);setActiveTab(network);setProfile(profile);setFeature(feature);setSearchRevision(v=>v+1);if(preferences)setTrip(preferences);
-    requestAnimationFrame(()=>document.getElementById('hoteis')?.scrollIntoView({behavior:'smooth'}));
+    setDestination(city);setCatalogQuery(query);setActiveTab(network);setProfile(profile);setFeature(feature);setSearchRevision(v=>v+1);setShowResults(true);setResultLimit(9);if(preferences)setTrip(preferences);
   };
+  useEffect(()=>{if(!showResults)return;const frame=requestAnimationFrame(()=>{const result=document.getElementById('hoteis');if(result){const top=result.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top,behavior:'instant'});result.focus({preventScroll:true});}});return()=>cancelAnimationFrame(frame);},[searchRevision,showResults]);
   // Sync selectedHotel change to the URL query parameter
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -99,25 +102,27 @@ export default function App() {
     setSelectedHotel(null);
   };
 
-  return (
-    <div className="min-h-screen bg-claro text-slate-800 font-sans antialiased overflow-x-hidden">
-      {/* 1. Hero banner and navigation */}
-      <Header onExplore={explore} selectedCity={destination} selectedQuery={catalogQuery} selectedProfile={profile} selectedNetwork={activeTab} selectedFeature={feature} searchRevision={searchRevision} />
-
-      {/* Campanhas e curadoria — a busca leva diretamente aos resultados abaixo. */}
-      <ExperiencePillars onExplore={explore} onOpen={handleOpenHotelDetail} onQuote={quote} />
-
-      {/* Catálogo de hospedagens */}
-      <HotelCatalog 
+  const catalog=(<HotelCatalog 
         onOpenHotelDetail={handleOpenHotelDetail} 
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         destination={destination} setDestination={setDestination}
         searchTerm={catalogQuery} setSearchTerm={setCatalogQuery}
-        profile={profile} setProfile={setProfile} trip={trip} onQuote={quote} feature={feature} setFeature={setFeature} searchRevision={searchRevision}
-      />
+        profile={profile} setProfile={setProfile} trip={trip} onQuote={quote} feature={feature} setFeature={setFeature} searchRevision={searchRevision} searchMode={showResults} limit={resultLimit} onMore={()=>setResultLimit(v=>v+9)}
+      />);
+  return (
+    <div className="min-h-screen bg-claro text-slate-800 font-sans antialiased overflow-x-hidden">
+      {/* 1. Hero banner and navigation */}
+      <Header onExplore={explore} selectedCity={destination} selectedQuery={catalogQuery} selectedProfile={profile} selectedNetwork={activeTab} selectedFeature={feature} searchRevision={searchRevision} results={showResults?catalog:undefined} onBack={backToHome} />
 
-      <InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />
+      {/* Campanhas e curadoria — a busca leva diretamente aos resultados abaixo. */}
+      {!showResults&&<ExperiencePillars onExplore={explore} onOpen={handleOpenHotelDetail} onQuote={quote} />}
+
+      {/* Catálogo de hospedagens */}
+      {!showResults&&catalog}
+
+
+      {!showResults&&<InteractiveQuiz onOpenHotelDetail={handleOpenHotelDetail} />}
       <BookingSimulator preferredHotel={quoteHotel} trip={trip} />
       <MascotSection />
 
