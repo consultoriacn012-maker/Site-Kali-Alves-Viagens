@@ -24,7 +24,7 @@ export default function HoverGallery({images,alt='',selected=0,hovered,priority=
    let next=displayed;
    for(let step=1;step<frameIndices.length;step++){const i=frameIndices[(position+step)%frameIndices.length];if(ready.current.has(images[i])){next=i;break;}}
    if(next===displayed)return;
-   const timer=window.setTimeout(()=>{advanced.current=true;setPreview(next)},advanced.current?800:130);
+   const timer=window.setTimeout(()=>{advanced.current=true;setPreview(next)},advanced.current?2200:700);
    return()=>window.clearTimeout(timer);
  },[hover,base,displayed,version,candidateKey]);
  useEffect(()=>{onDisplayedChange?.(displayed)},[displayed,onDisplayedChange]);

@@ -783,11 +783,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* One hover gallery across destinations, hotel cards and experience images. */
 .ka-hover-gallery{position:absolute!important;inset:0!important;display:block!important;width:100%;height:100%;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;overflow:hidden;z-index:0;pointer-events:auto;}
 .ka-hover-gallery.is-controlled{pointer-events:none;}
-.ka-hover-frame{position:absolute;inset:0;display:block;opacity:0;z-index:1;transition:opacity .28s ease-in-out;pointer-events:none;overflow:hidden;}
+.ka-hover-frame{position:absolute;inset:0;display:block;opacity:0;z-index:1;transition:opacity .85s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow:hidden;}
 .ka-hover-frame.is-base{opacity:1;z-index:0;}
 .ka-hover-frame.is-visible{opacity:1;z-index:2;}
-.ka-hover-frame img,.ka-destination-tile .ka-hover-frame img,.ka-adventure-image .ka-hover-frame img,.ka-featured-image .ka-hover-frame img,.ka-profile-image .ka-hover-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.015);transition:transform .8s ease-out;}
-.ka-hover-gallery.is-hovered .ka-hover-frame.is-visible img{transform:scale(1.055);}
+.ka-hover-frame img,.ka-destination-tile .ka-hover-frame img,.ka-adventure-image .ka-hover-frame img,.ka-featured-image .ka-hover-frame img,.ka-profile-image .ka-hover-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.005);transition:transform 2.2s cubic-bezier(.2,.65,.35,1);}
+.ka-hover-gallery.is-hovered .ka-hover-frame.is-visible img{transform:scale(1.035);}
 .ka-destination-tile .ka-destination-gradient{z-index:3;pointer-events:none;}
 .ka-destination-tile .ka-destination-label,.ka-destination-tile .ka-destination-action{z-index:4;pointer-events:none;}
 .ka-featured-image>span:not(.ka-hover-gallery){z-index:4;pointer-events:none;}
