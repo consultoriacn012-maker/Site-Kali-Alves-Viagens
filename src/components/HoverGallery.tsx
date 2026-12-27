@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Photo from './Photo';
 
+const FIRST_HOLD_MS=2400;
+const PHOTO_HOLD_MS=4500;
+
 type Props={images:string[];alt?:string;selected?:number;hovered?:boolean;priority?:boolean;sizes?:string;maxWidth?:number;onDisplayedChange?:(index:number)=>void};
 
 // A stable stack of decoded photographs. Keep the current photo visible until
@@ -24,7 +27,7 @@ export default function HoverGallery({images,alt='',selected=0,hovered,priority=
    let next=displayed;
    for(let step=1;step<frameIndices.length;step++){const i=frameIndices[(position+step)%frameIndices.length];if(ready.current.has(images[i])){next=i;break;}}
    if(next===displayed)return;
-   const timer=window.setTimeout(()=>{advanced.current=true;setPreview(next)},advanced.current?2200:700);
+   const timer=window.setTimeout(()=>{advanced.current=true;setPreview(next)},advanced.current?PHOTO_HOLD_MS:FIRST_HOLD_MS);
    return()=>window.clearTimeout(timer);
  },[hover,base,displayed,version,candidateKey]);
  useEffect(()=>{onDisplayedChange?.(displayed)},[displayed,onDisplayedChange]);
