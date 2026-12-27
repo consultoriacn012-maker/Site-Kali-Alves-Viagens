@@ -55,6 +55,9 @@ export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,d
    return true;
  }),[destination,activeTab,searchTerm,feature,profile]);
  const grouped=useMemo(()=>filtered.reduce<Record<string,Hotel[]>>((acc,h)=>{const city=getHotelLocation(h).city;(acc[city]??=[]).push(h);return acc;},{}),[filtered]);
+ const cityGroups=Object.entries(grouped);
+ const fullGroups=cityGroups.filter(([,hotels])=>hotels.length>1);
+ const singleGroups=cityGroups.filter(([,hotels])=>hotels.length===1);
  const reset=()=>{setDestination('todos');setActiveTab('todos');setSearchTerm('');setProfile('todos');setFeature('todos');setExpanded({});};
  const hasFilters=destination!=='todos'||activeTab!=='todos'||!!searchTerm||feature!=='todos'||profile!=='todos';
  return <section id="hoteis" tabIndex={-1} className={searchMode?"ka-direct-results":"bg-white py-16 md:py-24"}>
@@ -65,10 +68,14 @@ export default function HotelCatalog({onOpenHotelDetail,activeTab,setActiveTab,d
    <div className="flex justify-between items-center gap-3 mt-6 mb-8"><p className="text-sm text-azul/70" aria-live="polite"><strong className="text-azul">{filtered.length}</strong> hospedagens encontradas</p>{hasFilters&&<button onClick={reset} className="flex items-center gap-1.5 text-sm text-turquesa font-semibold cursor-pointer"><X size={15}/> Ver todos os hotéis</button>}</div>
    <div className="space-y-12 md:space-y-16">
     {searchMode&&filtered.length>0&&<><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">{filtered.slice(0,limit).map((h,i)=><HotelCard key={h.id} hotel={h} priority={i<3} onOpen={onOpenHotelDetail} onQuote={onQuote}/>)}</div>{limit<filtered.length&&<div className="flex flex-col items-center gap-2"><span className="text-sm text-azul/70">Exibindo {Math.min(limit,filtered.length)} de {filtered.length} hospedagens</span><button className="ka-convert-button" onClick={onMore}>Carregar mais hotéis <ArrowUpRight size={17}/></button></div>}</>}
-    {!searchMode&&Object.entries(grouped).map(([city,hotels])=>{const showAll=expanded[city]||destination!=='todos'||!!searchTerm||activeTab!=='todos'||feature!=='todos'||profile!=='todos';const visible=showAll?hotels:hotels.slice(0,3);return <div key={city}>
+    {!searchMode&&fullGroups.map(([city,hotels])=>{const showAll=expanded[city]||destination!=='todos'||!!searchTerm||activeTab!=='todos'||feature!=='todos'||profile!=='todos';const visible=showAll?hotels:hotels.slice(0,3);return <div key={city}>
       <div className="flex items-end justify-between gap-3 mb-5 border-b border-azul/10 pb-3"><div><h3 className="font-sans font-extrabold text-2xl text-azul">{city}</h3><span className="text-xs text-azul/65">{hotels.length} hospedagens · {getHotelLocation(hotels[0]).state}</span></div>{hotels.length>3&&destination==='todos'&&!searchTerm&&activeTab==='todos'&&feature==='todos'&&profile==='todos'&&<button onClick={()=>setExpanded(p=>({...p,[city]:!p[city]}))} className="text-sm font-semibold text-turquesa flex items-center gap-1 cursor-pointer">{showAll?'Mostrar menos':'Ver todas'} <ArrowUpRight size={16}/></button>}</div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">{visible.map(h=><HotelCard key={h.id} hotel={h} onOpen={onOpenHotelDetail} onQuote={onQuote}/>)}</div>
     </div>})}
+    {!searchMode&&singleGroups.length>0&&<div className="ka-single-city-grid" aria-label="Destinos com uma hospedagem">{singleGroups.map(([city,[hotel]])=><section key={city} className="ka-single-city-group" aria-label={city}>
+      <div className="ka-single-city-heading"><h3 className="font-sans font-extrabold text-2xl text-azul">{city}</h3><span className="text-xs text-azul/65">1 hospedagem · {getHotelLocation(hotel).state}</span></div>
+      <HotelCard hotel={hotel} onOpen={onOpenHotelDetail} onQuote={onQuote}/>
+    </section>)}</div>}
     {!filtered.length&&<div className="py-12 text-center rounded-2xl border border-azul/10 bg-claro"><Search className="mx-auto text-turquesa mb-4" size={32}/><h3 className="font-display text-2xl">Nenhuma hospedagem encontrada.</h3><p className="mt-2 text-sm text-azul/70">Altere os critérios no planejador de viagem para encontrar outras opções.</p><button onClick={()=>document.getElementById('busca')?.scrollIntoView({behavior:'smooth',block:'start'})} className="ka-secondary mt-5">Alterar busca</button></div>}
    </div>
   </div>
