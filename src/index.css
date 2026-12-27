@@ -702,3 +702,62 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .ka-journey button:focus-visible,.ka-hotel-card button:focus-visible,.ka-featured-card button:focus-visible,.ka-adventure-card button:focus-visible,.ka-detail-shell button:focus-visible{outline:3px solid #e0a145;outline-offset:4px;}
 @media(max-width:700px){.ka-cinematic .ka-mosaic-main{border-radius:40px 12px 34px 12px;}.ka-cinematic .ka-mosaic-small:first-child{border-radius:12px 28px 12px 12px;}.ka-cinematic .ka-mosaic-small:last-child{border-radius:12px 12px 28px 12px;}.ka-cinematic .ka-stage-controls{gap:6px;}.ka-cinematic .ka-stage-controls button{width:36px;height:36px;}.ka-cinematic .ka-stage-controls .ka-stage-dot{width:18px;height:24px;}.ka-cinematic .ka-stage-controls .ka-stage-dot.is-current{width:32px;}.ka-cinematic .ka-mosaic-caption>svg:last-child{padding:5px;}.ka-cinematic .ka-stage-controls{bottom:24px;}}
 @media(prefers-reduced-motion:reduce){.ka-cinematic .ka-slide-photo,.ka-cinematic .ka-slide-photo img,.ka-cinematic .ka-stage-copy,.ka-cinematic .ka-mosaic-caption,.ka-cinematic .ka-mosaic-small-label,.ka-cinematic .ka-stage-dot.is-current>span{animation:none!important;transition:none!important;}.ka-convert-button,.ka-gold-button,.ka-hotel-quote,.ka-hotel-more,.ka-featured-card,.ka-profile-card,.ka-adventure-card{transition:none!important;}}
+
+/* KA resort campaign — full-bleed photography, editorial overlay and campaign navigation. */
+.ka-journey>.ka-resort-hero{order:-2;}
+.ka-resort-hero{position:relative;isolation:isolate;overflow:hidden;background:#07505e;color:#fff;min-height:550px;display:flex;flex-direction:column;justify-content:space-between;touch-action:pan-y;padding-bottom:43px;}
+.ka-resort-photos,.ka-resort-shade,.ka-resort-frame{position:absolute;inset:0;pointer-events:none;}
+.ka-resort-photos{z-index:-3;overflow:hidden;}
+.ka-resort-frame{opacity:0;transition:opacity 1.15s ease;overflow:hidden;}
+.ka-resort-frame.is-active{opacity:1;}
+.ka-resort-frame img{width:100%;height:100%;object-fit:cover;object-position:center 53%;transform:scale(1.055);transition:transform 6s ease-out;filter:saturate(1.08);}
+.ka-resort-frame.is-active img{transform:scale(1);}
+.ka-resort-shade{z-index:-2;background:linear-gradient(90deg,#042b3de8 0%,#075260de 24%,#0756638a 47%,#07394b1a 72%),linear-gradient(0deg,#032c40db 0%,transparent 32%);}
+.ka-resort-inner{position:relative;display:flex;flex:1;flex-direction:column;justify-content:center;padding-top:52px;padding-bottom:66px;min-height:395px;}
+.ka-resort-copy{max-width:720px;animation:kaResortText .7s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes kaResortText{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.ka-resort-kicker{display:inline-flex;align-items:center;gap:8px;background:#ffc465;color:#072e42;border-radius:99px;padding:7px 14px;font-size:11px;letter-spacing:.12em;font-weight:800;margin-bottom:20px;}
+.ka-resort-kicker>span{width:7px;height:7px;border-radius:50%;background:#007b83;}
+.ka-resort-copy h1{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.055em;line-height:1.01;font-size:clamp(3.2rem,5.7vw,6.1rem);text-shadow:0 4px 20px #032c4033;}
+.ka-resort-copy h1 em{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:#ffd183;letter-spacing:-.045em;}
+.ka-resort-copy p{max-width:480px;font-size:16px;line-height:1.65;color:#fff;margin:19px 0 26px;}
+.ka-resort-actions{display:flex;align-items:center;flex-wrap:wrap;gap:17px;}
+.ka-resort-cta{display:inline-flex;gap:17px;align-items:center;justify-content:space-between;min-height:51px;padding:8px 9px 8px 20px;border-radius:999px;background:#ffc465;color:#072e42;font-size:14px;font-weight:800;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s;}
+.ka-resort-cta>span{display:grid;place-items:center;width:36px;height:36px;background:#072e42;color:white;border-radius:50%;transition:transform .25s;}
+.ka-resort-cta:hover{background:#ffda91;transform:translateY(-2px);box-shadow:0 8px 26px #072e4240;}
+.ka-resort-cta:hover>span{transform:rotate(12deg);}
+.ka-resort-link{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffffb0;background:#072e4230;border-radius:99px;padding:14px 18px;color:#fff;cursor:pointer;font-weight:700;font-size:13px;transition:background .2s,color .2s;}
+.ka-resort-link:hover{background:#fff;color:#072e42;}
+.ka-resort-sun{position:absolute;right:max(24px,calc((100vw - 1320px)/2));top:28px;display:grid;place-content:center;justify-items:center;gap:4px;width:90px;height:90px;background:#ffc465;color:#072e42;border-radius:50%;border:3px solid #fff;outline:1px dashed #072e42;outline-offset:-8px;transform:rotate(9deg);pointer-events:none;}
+.ka-resort-sun span{font-size:10px;font-weight:800;line-height:1.1;letter-spacing:.09em;text-align:center;}
+.ka-resort-footer{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.ka-resort-location{display:flex;gap:8px;align-items:center;background:#072e425c;border-radius:12px;padding:8px 11px;}
+.ka-resort-location>svg{color:#ffc465;flex:none;}
+.ka-resort-location strong,.ka-resort-location small{display:block;}
+.ka-resort-location strong{font-size:13px;line-height:1.2;}
+.ka-resort-location small{font-size:11px;color:#e3f6f2;line-height:1.3;margin-top:3px;}
+.ka-resort-controls{display:flex;align-items:center;gap:8px;}
+.ka-resort-controls button{display:grid;place-items:center;border:1px solid #ffffff85;background:#072e4230;width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff;transition:background .2s,color .2s,transform .2s;}
+.ka-resort-controls button:hover{background:#fff;color:#072e42;transform:translateY(-2px);}
+.ka-resort-index{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;}
+.ka-resort-index>span{color:#ffffff9e;}
+.ka-resort-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative;padding:19px 0 13px;}
+.ka-resort-tabs>button{min-width:0;text-align:left;cursor:pointer;opacity:.72;color:#fff;transition:opacity .2s;}
+.ka-resort-tabs>button.is-active,.ka-resort-tabs>button:hover{opacity:1;}
+.ka-resort-tab-text{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ka-resort-tab-text small{color:#ffc465;font-size:10px;font-weight:800;}
+.ka-resort-tab-text strong{font-size:13px;font-weight:800;line-height:1.2;}
+.ka-resort-tab-text svg{margin-left:auto;}
+.ka-resort-track{display:block;height:3px;background:#ffffff69;border-radius:99px;overflow:hidden;}
+.ka-resort-tabs>button.is-active .ka-resort-track>span{display:block;height:100%;background:#ffc465;transform-origin:left;}
+.ka-resort-hero.is-playing .ka-resort-tabs>button.is-active .ka-resort-track>span{animation:kaResortProgress 6s linear both;}
+@keyframes kaResortProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ka-resort-wave{position:absolute;bottom:-1px;left:0;width:100%;height:34px;pointer-events:none;}
+.ka-search-home-mode{margin-top:-8px;position:relative;z-index:5;}
+.ka-search-home-mode .ka-plan-form{border:1px solid #a6d9d3;border-top:4px solid #00a49e;border-radius:16px;box-shadow:0 10px 30px #072e4215;}
+.ka-plan-fields .ka-convert-button{background:#007b83;color:#fff;}
+.ka-resort-hero button:focus-visible{outline:3px solid #ffc465;outline-offset:4px;}
+@media(min-width:1500px){.ka-resort-hero{min-height:610px;}}
+@media(max-width:1000px){.ka-resort-hero{min-height:500px;}.ka-resort-copy h1{font-size:clamp(3rem,6.2vw,5.1rem);}.ka-resort-inner{min-height:350px;padding-top:40px;}.ka-resort-sun{width:74px;height:74px;}}
+@media(max-width:700px){.ka-resort-hero{min-height:0;padding-bottom:26px;}.ka-resort-inner{min-height:360px;padding-top:28px;padding-bottom:63px;justify-content:flex-end;}.ka-resort-shade{background:linear-gradient(0deg,#032c40f2 0%,#075260b5 45%,#07394b1a 100%),linear-gradient(90deg,#032c4040,transparent);}.ka-resort-copy h1{font-size:clamp(2.45rem,9.3vw,3.7rem);}.ka-resort-copy p{font-size:13px;line-height:1.5;max-width:330px;margin:12px 0 17px;}.ka-resort-kicker{margin-bottom:11px;font-size:9px;padding:6px 9px;}.ka-resort-actions{gap:8px;}.ka-resort-cta{font-size:11px;padding:6px 7px 6px 12px;min-height:43px;gap:8px;}.ka-resort-cta>span{width:29px;height:29px;}.ka-resort-cta>span>svg{width:15px;}.ka-resort-link{font-size:11px;padding:10px 11px;gap:4px;}.ka-resort-link svg{width:14px;}.ka-resort-sun{width:57px;height:57px;right:15px;top:15px;outline-offset:-6px;}.ka-resort-sun svg{width:15px;height:15px;}.ka-resort-sun span{font-size:7px;}.ka-resort-footer{bottom:3px;}.ka-resort-location{padding:6px 7px;gap:5px;max-width:50%;}.ka-resort-location strong{font-size:10px;}.ka-resort-location small{font-size:9px;}.ka-resort-location>svg{width:14px;}.ka-resort-controls{gap:5px;}.ka-resort-controls button{width:35px;height:35px;}.ka-resort-controls button svg{width:18px;}.ka-resort-index{font-size:11px;}.ka-resort-tabs{gap:9px;padding-top:13px;padding-bottom:12px;}.ka-resort-tab-text{gap:4px;margin-bottom:6px;}.ka-resort-tab-text strong{font-size:10px;}.ka-resort-tab-text small{font-size:8px;}.ka-resort-tab-text svg{display:none;}.ka-resort-wave{height:19px;}.ka-search-home-mode{margin-top:0;}}
+@media(prefers-reduced-motion:reduce){.ka-resort-frame,.ka-resort-frame img,.ka-resort-copy,.ka-resort-track>span,.ka-resort-cta,.ka-resort-cta>span{animation:none!important;transition:none!important;}}
