@@ -658,3 +658,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1100px){.ka-photo-hero{min-height:460px;grid-template-columns:45% 55%;}.ka-photo-hero .ka-hero-mosaic{padding-top:40px;padding-bottom:65px;gap:9px;}.ka-mosaic-side{gap:9px;}.ka-photo-hero .ka-stage-copy h1{font-size:clamp(2.8rem,4.8vw,4.5rem);}.ka-mosaic-main{border-radius:65px 16px 55px 16px;}.ka-mosaic-small:first-child{border-radius:16px 46px 16px 16px;}.ka-mosaic-small:last-child{border-radius:16px 16px 46px 16px;}}
 @media(max-width:700px){.ka-photo-hero{display:flex;flex-direction:column;min-height:0;padding-bottom:22px;}.ka-photo-hero .ka-hero-mosaic{order:-1;position:relative;min-height:0;height:220px;flex:none;inset:auto;margin:0;z-index:1;padding:14px 15px 0;grid-template-columns:1.65fr 1fr;gap:8px;}.ka-mosaic-side{gap:8px;transform:none;}.ka-mosaic-main{border-radius:40px 12px 34px 12px;border-width:2px;}.ka-mosaic-small{border-width:2px;}.ka-mosaic-small:first-child{border-radius:12px 28px 12px 12px;}.ka-mosaic-small:last-child{border-radius:12px 12px 28px 12px;}.ka-mosaic-caption{left:10px;bottom:13px;right:13px;gap:5px;}.ka-mosaic-caption strong{font-size:14px;}.ka-mosaic-caption small{font-size:9px;}.ka-mosaic-caption>svg{width:14px;}.ka-mosaic-small>span{font-size:9px;left:8px;bottom:8px;}.ka-mosaic-stamp{width:55px;height:55px;right:8px;top:4px;outline-offset:-6px;}.ka-mosaic-stamp svg{width:16px;height:16px;}.ka-mosaic-stamp span{font-size:7px;}.ka-mosaic-route{display:none;}.ka-photo-hero .ka-stage-text,.ka-photo-hero.ka-campaign-ocean .ka-stage-text,.ka-photo-hero.ka-campaign-sun .ka-stage-text{background:none;min-height:0;padding:18px 20px 65px;}.ka-photo-hero .ka-stage-copy h1{font-size:clamp(2.35rem,8.4vw,3.5rem);}.ka-photo-hero .ka-stage-kicker{margin-bottom:9px;padding:6px 9px;}.ka-photo-hero .ka-stage-copy p{font-size:12px;margin:10px 0 15px;}.ka-photo-hero .ka-stage-controls{bottom:25px;}.ka-photo-hero .ka-splash-wave{height:23px;}.ka-search-home-mode{margin-top:0;}.ka-journey>.ka-fast-search{padding-top:9px;}}
 @media(prefers-reduced-motion:reduce){.ka-photo-hero .ka-hero-mosaic{animation:none;}.ka-mosaic-main img,.ka-mosaic-small img{transition:none;}}
+
+/* Continuous cinematic campaign: stable image frames, true crossfade, elegant feedback. */
+.ka-cinematic .ka-hero-mosaic{animation:none;touch-action:pan-y;}
+.ka-cinematic .ka-mosaic-main,.ka-cinematic .ka-mosaic-small{background:#075762;border:2px solid #fff;box-shadow:0 12px 32px #03283935;}
+.ka-cinematic .ka-mosaic-main{border-radius:76px 20px 66px 20px;}
+.ka-cinematic .ka-mosaic-small:first-child{border-radius:20px 48px 20px 20px;}
+.ka-cinematic .ka-mosaic-small:last-child{border-radius:20px 20px 48px 20px;}
+.ka-cinematic .ka-slide-photo,.ka-cinematic .ka-mosaic-small>span.ka-slide-photo{position:absolute;inset:0;z-index:0;display:block;opacity:0;transform:scale(1.025);transition:opacity 1.05s cubic-bezier(.22,.61,.36,1),transform 1.2s cubic-bezier(.22,.61,.36,1);pointer-events:none;}
+.ka-cinematic .ka-slide-photo.is-current,.ka-cinematic .ka-mosaic-small>span.ka-slide-photo.is-current{opacity:1;transform:scale(1);z-index:1;}
+.ka-cinematic .ka-slide-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.045);transition:transform 6.5s cubic-bezier(.18,.5,.25,1);}
+.ka-cinematic .ka-slide-photo.is-current img{transform:scale(1);}
+.ka-cinematic .ka-mosaic-main:hover .ka-slide-photo.is-current img,.ka-cinematic .ka-mosaic-small:hover .ka-slide-photo.is-current img{transform:scale(1.035);transition-duration:.5s;}
+.ka-cinematic .ka-mosaic-main:after,.ka-cinematic .ka-mosaic-small:after{z-index:2;background:linear-gradient(0deg,#032839cb,transparent 40%);}
+.ka-cinematic .ka-mosaic-caption,.ka-cinematic .ka-mosaic-small>span.ka-mosaic-small-label{z-index:3;animation:kaCaptionIn .55s .1s both;}
+@keyframes kaCaptionIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.ka-cinematic .ka-mosaic-caption>svg:last-child{background:#ffffff22;border:1px solid #ffffff55;box-sizing:content-box;padding:9px;border-radius:50%;color:white;transition:background .2s,transform .2s;}
+.ka-cinematic .ka-mosaic-main:hover .ka-mosaic-caption>svg:last-child{background:#ffc465;color:#072e42;transform:translate(2px,-2px);}
+.ka-cinematic .ka-stage-copy{animation:kaCopyIn .65s cubic-bezier(.22,.61,.36,1) both;}
+.ka-cinematic .ka-stage-controls{gap:10px;}
+.ka-cinematic .ka-stage-controls button{width:38px;height:38px;transition:background .2s,border-color .2s,transform .2s;}
+.ka-cinematic .ka-stage-controls button:hover{background:#fff;color:#072e42;transform:translateY(-2px);}
+.ka-cinematic .ka-stage-controls .ka-stage-dot{width:22px;height:24px;position:relative;background:none;border:none;border-radius:0;overflow:hidden;display:flex;align-items:center;transition:width .25s;}
+.ka-cinematic .ka-stage-controls .ka-stage-dot:before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:99px;background:#ffffff62;}
+.ka-cinematic .ka-stage-controls .ka-stage-dot.is-current{width:44px;background:none;}
+.ka-cinematic .ka-stage-dot.is-current>span{position:absolute;top:10px;left:0;height:4px;width:100%;background:#ffc465;border-radius:99px;transform-origin:left;}
+.ka-cinematic.ka-is-playing .ka-stage-dot.is-current>span{animation:kaSlideProgress 6.5s linear both;}
+@keyframes kaSlideProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ka-cinematic .ka-slide-number{color:#ffffffdc;font-variant-numeric:tabular-nums;}
+/* Shared interaction language: soft edges, clear hover and active states. */
+.ka-convert-button,.ka-gold-button{border-radius:999px;box-shadow:none;transition:background .22s,color .22s,transform .22s,box-shadow .22s;}
+.ka-convert-button:hover,.ka-gold-button:hover{box-shadow:0 8px 22px #072e4224;transform:translateY(-2px);}
+.ka-convert-button:active,.ka-gold-button:active{transform:translateY(1px);box-shadow:none;}
+.ka-convert-button svg,.ka-gold-button svg,.ka-hotel-quote svg,.ka-hotel-more svg,.ka-adventure-content button svg,.ka-nav-link{transition:transform .22s;}
+.ka-convert-button:hover svg,.ka-gold-button:hover svg,.ka-hotel-quote:hover svg,.ka-hotel-more:hover svg,.ka-adventure-content button:hover svg{transform:translate(2px,-2px);}
+.ka-plan-fields .ka-convert-button{box-shadow:none;}
+.ka-plan-fields input,.ka-plan-fields select,.ka-search-extra-fields input,.ka-search-extra-fields select{transition:border-color .2s,box-shadow .2s,background .2s;}
+.ka-plan-fields input:focus,.ka-plan-fields select:focus,.ka-search-extra-fields input:focus,.ka-search-extra-fields select:focus{outline:none;border-color:#007b83;background:white;box-shadow:0 0 0 3px #00a9a025;}
+.ka-hotel-more,.ka-hotel-quote,.ka-secondary{border-radius:999px;}
+.ka-hotel-quote:hover{box-shadow:0 5px 15px #007b8333;}
+.ka-profile-card,.ka-featured-card,.ka-adventure-card{transition:transform .25s,box-shadow .25s,border-color .25s;}
+.ka-featured-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #007b8320;}
+.ka-journey button:focus-visible,.ka-hotel-card button:focus-visible,.ka-featured-card button:focus-visible,.ka-adventure-card button:focus-visible,.ka-detail-shell button:focus-visible{outline:3px solid #e0a145;outline-offset:4px;}
+@media(max-width:700px){.ka-cinematic .ka-mosaic-main{border-radius:40px 12px 34px 12px;}.ka-cinematic .ka-mosaic-small:first-child{border-radius:12px 28px 12px 12px;}.ka-cinematic .ka-mosaic-small:last-child{border-radius:12px 12px 28px 12px;}.ka-cinematic .ka-stage-controls{gap:6px;}.ka-cinematic .ka-stage-controls button{width:36px;height:36px;}.ka-cinematic .ka-stage-controls .ka-stage-dot{width:18px;height:24px;}.ka-cinematic .ka-stage-controls .ka-stage-dot.is-current{width:32px;}.ka-cinematic .ka-mosaic-caption>svg:last-child{padding:5px;}.ka-cinematic .ka-stage-controls{bottom:24px;}}
+@media(prefers-reduced-motion:reduce){.ka-cinematic .ka-slide-photo,.ka-cinematic .ka-slide-photo img,.ka-cinematic .ka-stage-copy,.ka-cinematic .ka-mosaic-caption,.ka-cinematic .ka-mosaic-small-label,.ka-cinematic .ka-stage-dot.is-current>span{animation:none!important;transition:none!important;}.ka-convert-button,.ka-gold-button,.ka-hotel-quote,.ka-hotel-more,.ka-featured-card,.ka-profile-card,.ka-adventure-card{transition:none!important;}}
