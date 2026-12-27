@@ -3,7 +3,7 @@ import { ArrowUpRight, MapPin, Search, SlidersHorizontal, X, ChevronLeft, Chevro
 import { HOTELS_DATA } from '../data/hotelsData';
 import { Hotel } from '../types';
 import type { TripPreferences } from './Header';
-import Photo from './Photo';
+import HoverGallery from './HoverGallery';
 
 type Tab = 'todos'|Hotel['category'];
 interface HotelCatalogProps { onOpenHotelDetail:(hotel:Hotel)=>void;activeTab:Tab;setActiveTab:(tab:Tab)=>void;destination:string;setDestination:(v:string)=>void;searchTerm:string;setSearchTerm:(v:string)=>void;profile:string;setProfile:(v:string)=>void;trip:TripPreferences|null;onQuote:(h:Hotel)=>void;feature:string;setFeature:(v:string)=>void;searchRevision:number;searchMode:boolean;limit:number;onMore:()=>void }
@@ -24,14 +24,14 @@ const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLower
 const quick=[['Todos','todos'],['Parque grátis','Acesso Grátis'],['Piscinas 24h','Piscinas 24h'],['Recreação','Recreação'],['Casais','casal'],['Famílias','família']];
 const locations=Array.from(new Set(HOTELS_DATA.map(h=>getHotelLocation(h).city)));
 function HotelCard({hotel,onOpen,onQuote,priority=false}:{hotel:Hotel;onOpen:(h:Hotel)=>void;onQuote:(h:Hotel)=>void;priority?:boolean}){
- const [photo,setPhoto]=useState(0);const loc=getHotelLocation(hotel);
- const move=(step:number)=>setPhoto((p)=>(p+step+hotel.images.length)%hotel.images.length);
- return <article id={'hotel-card-'+hotel.id} className="ka-hotel-card ka-hotel-bright group">
+ const [photo,setPhoto]=useState(0),[shown,setShown]=useState(0),[hover,setHover]=useState(false);const loc=getHotelLocation(hotel);
+ const move=(step:number)=>{setHover(false);setPhoto((shown+step+hotel.images.length)%hotel.images.length);};
+ return <article id={'hotel-card-'+hotel.id} className="ka-hotel-card ka-hotel-bright group" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>
   <div className="relative aspect-[4/3] overflow-hidden rounded-[1rem] bg-azul/5">
-    <button className="w-full h-full block cursor-pointer" onClick={()=>onOpen(hotel)} aria-label={'Ver fotos e detalhes de '+hotel.name}><Photo src={hotel.images[photo]} alt={hotel.name+' — foto '+(photo+1)} priority={priority&&photo===0} sizes="(max-width:639px) 94vw, (max-width:1023px) 46vw, 30vw" maxWidth={960} className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500"/></button>
+    <button className="relative w-full h-full block cursor-pointer" onClick={()=>onOpen(hotel)} aria-label={'Ver fotos e detalhes de '+hotel.name}><HoverGallery images={hotel.images} alt={hotel.name} selected={photo} hovered={hover} onDisplayedChange={setShown} priority={priority} sizes="(max-width:639px) 94vw, (max-width:1023px) 46vw, 30vw" maxWidth={960}/></button>
     <span className="absolute top-3 left-3 bg-white/95 text-azul rounded-full px-3 py-1.5 text-[10px] font-semibold shadow-sm pointer-events-none">{hotel.categoryLabel}</span>
     {hotel.images.length>1&&<><button aria-label="Foto anterior" onClick={()=>move(-1)} className="ka-gallery-arrow left-2"><ChevronLeft size={19}/></button><button aria-label="Próxima foto" onClick={()=>move(1)} className="ka-gallery-arrow right-2"><ChevronRight size={19}/></button></>}
-    <span className="absolute right-3 bottom-3 flex items-center gap-1.5 bg-black/60 text-white px-2.5 py-1.5 rounded-full text-xs"><Images size={13}/>{photo+1}/{hotel.images.length}</span>
+    <span className="absolute right-3 bottom-3 flex items-center gap-1.5 bg-black/60 text-white px-2.5 py-1.5 rounded-full text-xs"><Images size={13}/>{shown+1}/{hotel.images.length}</span>
   </div>
   <div className="px-1 pt-4 flex flex-col flex-1">
     <p className="flex items-center gap-1.5 text-xs font-medium text-turquesa"><MapPin size={14}/>{loc.city} · {loc.state}</p>
