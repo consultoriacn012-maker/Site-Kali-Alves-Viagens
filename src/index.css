@@ -765,3 +765,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Hide campaign progress rail while retaining the automatic carousel. */
 .ka-resort-hero .ka-resort-footer{bottom:19px;}
 @media(max-width:700px){.ka-resort-hero .ka-resort-footer{bottom:12px;}}
+
+/* Destination cards — hover-only photo sequence with a persistent cover. */
+.ka-preview-tile .ka-preview-photos,.ka-preview-tile .ka-preview-frame{position:absolute;inset:0;display:block;pointer-events:none;}
+.ka-preview-tile .ka-preview-photos{z-index:0;overflow:hidden;}
+.ka-preview-tile .ka-preview-frame{opacity:0;transition:opacity .32s ease-in-out;z-index:1;}
+.ka-preview-tile .ka-preview-frame.is-cover{opacity:1;z-index:0;}
+.ka-preview-tile .ka-preview-frame.is-current{opacity:1;z-index:2;}
+.ka-preview-tile .ka-preview-frame img{transform:scale(1.025);transition:transform .85s ease-out;}
+.ka-preview-tile.is-previewing .ka-preview-frame.is-current img{transform:scale(1.055);}
+.ka-preview-tile .ka-destination-gradient{z-index:3;pointer-events:none;}
+.ka-preview-tile .ka-destination-label,.ka-preview-tile .ka-destination-action{z-index:4;}
+.ka-preview-tile .ka-destination-action{transition:transform .25s,background .25s;}
+.ka-preview-tile.is-previewing .ka-destination-action{transform:translate(2px,-2px) rotate(-9deg);background:#ffd58e;}
+@media(prefers-reduced-motion:reduce){.ka-preview-tile .ka-preview-frame,.ka-preview-tile .ka-preview-frame img,.ka-preview-tile .ka-destination-action{transition:none!important;transform:none!important;}}
